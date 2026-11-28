@@ -199,13 +199,13 @@
 }
 
 /* Product heroes carry a full sentence, not the home page's three words, so
-   they take a smaller headline (the home hero's is up to 92px). */
+   they take a somewhat smaller headline than the home hero's 92px. */
 .modeBody h1 {
   max-width: 20ch;
   margin-left: auto;
   margin-right: auto;
-  font-size: clamp(34px, 4.6vw, 60px);
-  line-height: 1.04;
+  font-size: clamp(36px, 5.6vw, 78px);
+  line-height: 1.02;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
