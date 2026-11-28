@@ -87,6 +87,11 @@ the workflow and the checks a PR has to pass.
   licensed under [Creative Commons Attribution 4.0](LICENSE-docs) (CC BY 4.0).
 - **Code** (everything else: components, config, scripts, workflows) is
   source-available under the [Business Source License 1.1](LICENSE) (`BUSL-1.1`).
+- **Fonts**: the monospace face is [Helix Mono](https://helixdb.github.io/helix-mono/)
+  by [HelixDB](https://github.com/HelixDB/helix-mono), based on JetBrains Mono
+  (copyright 2020 The JetBrains Mono Project Authors). It is bundled in
+  `static/fonts/helix-mono/` under the
+  [SIL Open Font License 1.1](static/fonts/helix-mono/OFL.txt), not the licenses above.
 
 For the code:
 

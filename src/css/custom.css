@@ -1,3 +1,42 @@
+/* Helix Mono by HelixDB (https://helixdb.github.io/helix-mono/), based on
+   JetBrains Mono. SIL Open Font License 1.1: static/fonts/helix-mono/OFL.txt.
+   Self-hosted because it isn't on Google Fonts. */
+@font-face {
+  font-family: 'Helix Mono';
+  src: url('/fonts/helix-mono/HelixMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Helix Mono';
+  src: url('/fonts/helix-mono/HelixMono-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Helix Mono';
+  src: url('/fonts/helix-mono/HelixMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Helix Mono';
+  src: url('/fonts/helix-mono/HelixMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Helix Mono';
+  src: url('/fonts/helix-mono/HelixMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Dark theme overrides to match web-app */
 [data-theme='dark'] {
   --ifm-background-color: #000;
@@ -333,7 +372,7 @@ html,
   /* Type is the same in both themes, so it lives here rather than in a
      theme block (it used to sit in [data-theme='dark'] only, which left
      light mode on fallbacks). */
-  --sl-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sl-mono: 'Helix Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sl-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   /* Marketing headlines: a tight sans, with the accent phrase in a serif
      italic (home.module.css). Body text stays on --sl-display. */
@@ -762,6 +801,17 @@ html,
   --ifm-navbar-background-color: var(--sl-ground);
   --ifm-navbar-link-color: var(--sl-dim);
   --ifm-navbar-link-hover-color: var(--sl-white);
+}
+
+/* Tailwind's preflight puts code on the system monospace stack and loads
+   after Infima, so docs code blocks never picked up --sl-mono. Helix Mono
+   has no ligatures, so none are requested. */
+html code,
+html kbd,
+html samp,
+html pre {
+  font-family: var(--sl-mono);
+  font-variant-ligatures: none;
 }
 
 /* Headings in the landing page's headline face (Inter Tight, 600, set

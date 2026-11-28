@@ -882,7 +882,7 @@ details[open] .faqQuestion::after {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+  font-family: var(--sl-mono);
   font-size: 0.78rem;
   width: 100%;
   min-width: 0;
@@ -2218,9 +2218,8 @@ details[open] .faqQuestion::after {
 }
 
 /* ── hero art: what the product actually does, drawn as a run.
-   The tree rails are CSS borders, not box-drawing characters: the Google
-   Fonts subset of JetBrains Mono stops short of U+2500, so those glyphs
-   would fall back to another face and break alignment. */
+   The tree rails are CSS borders, not box-drawing characters, so they
+   stay aligned even when the mono face falls back to a system font. */
 .artPanel {
   width: 408px;
   border: 1px solid var(--sl-line-2);
