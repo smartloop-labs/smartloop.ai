@@ -195,7 +195,7 @@ a {
   display: inline-block;
   width: 24px;
   height: 24px;
-  background: url('/img/github-icon.svg') no-repeat center;
+  background: url('/img/fork-icon.svg') no-repeat center;
   background-size: contain;
 }
 
@@ -302,7 +302,7 @@ html[data-theme='light'],
   color: #0a0a0a;
 }
 
-/* GitHub icon is inverted (white) for the dark navbar — keep it dark on light */
+/* Fork icon is inverted (white) for the dark navbar — keep it dark on light */
 [data-theme='light'] .navbar-item-github.invert {
   filter: none;
 }

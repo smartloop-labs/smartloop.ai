@@ -137,27 +137,36 @@
   transform: translateY(-1px);
 }
 
-/* The home page hero's button is the one exception: the solid brand pink, for
-   the single download the visitor most likely wants, so it leads the hero row
-   rather than reading as one more outline beside "all downloads". */
+/* The home page hero's button is the one exception: a solid plate like
+   Apple's download badge, which Apple swaps by ground. The site's default
+   ground is dark, so the white plate with black type shows until
+   [data-theme='light'] swaps in the black plate with white type and a thin
+   grey keyline. */
 .directCta,
 .directCta:hover,
 .directCta:focus-visible {
-  --dl-edge: var(--sl-accent);
-  --dl-plate: var(--sl-accent);
-  /* White, not the ink the other pink buttons carry: 3.5:1 on the brand
-     pink, so hover deepens the plate rather than lightening it. */
-  --dl-ink: #ffffff;
-}
-
-.directCta {
-  box-shadow: 0 8px 24px -10px rgba(236, 72, 153, 0.7);
+  --dl-edge: #ffffff;
+  --dl-plate: #ffffff;
+  --dl-ink: #000000;
 }
 
 .directCta:hover,
 .directCta:focus-visible {
-  --dl-edge: #db2777;
-  --dl-plate: #db2777;
+  --dl-edge: #e5e5e7;
+  --dl-plate: #e5e5e7;
+}
+
+[data-theme='light'] .directCta,
+[data-theme='light'] .directCta:hover,
+[data-theme='light'] .directCta:focus-visible {
+  --dl-edge: #a6a6a6;
+  --dl-plate: #000000;
+  --dl-ink: #ffffff;
+}
+
+[data-theme='light'] .directCta:hover,
+[data-theme='light'] .directCta:focus-visible {
+  --dl-plate: #1c1c1e;
 }
 
 .directCta:focus-visible,
@@ -170,6 +179,7 @@
   width: 18px;
   height: 18px;
 }
+
 
 /*
  * The same download as a block, for the download page's cards: the platform

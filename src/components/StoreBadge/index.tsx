@@ -235,11 +235,9 @@ const DIRECT_PLATFORM: Record<
 /**
  * The hero's download button.
  *
- * Deliberately not a store badge. This download comes from us, not a store, and
- * dressing it in a store's badge shape would read as an imitation of one — the
- * same plate and mark, promising a listing it does not lead to. So it is the
- * plain black (or, on a dark page, white) plate with the platform mark leading
- * the label, which names the platform too.
+ * A plate like Apple's download badge (white on dark pages, black on light),
+ * with the platform mark leading a one-line label in our own type, so it
+ * reads as our download rather than a store listing.
  *
  * It points straight at the versioned installer on the CDN (dl.smartloop.ai),
  * baked in at build time — so unlike a store link it needs no account to
