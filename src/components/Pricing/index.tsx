@@ -115,15 +115,15 @@ const studioPlans: Plan[] = [
   },
 ];
 
-// Docent, the coding agent: BSL 1.1 licensed and free; signing in is
+// Docent, the coding agent: MIT licensed and free; signing in is
 // optional and uses the account's plan credits for cloud models and search.
 const docentPlans: Plan[] = [
   {
     name: 'Free',
     badge: 'Open source',
-    desc: 'Your local AI coding agent. BSL 1.1 licensed and free to use, with no account needed.',
+    desc: 'Your local AI coding agent. MIT licensed and free to use, with no account needed.',
     features: [
-      'Source on GitHub under the Business Source License 1.1',
+      'Source on GitHub under the MIT license',
       'Local models such as Qwen, Gemma and Ministral',
       'Checks its work with your language servers and build',
       'macOS, Linux and Windows',
@@ -298,7 +298,7 @@ const META: Record<Product, { title: string; description: string }> = {
   },
   docent: {
     title: 'Docent pricing | Smartloop',
-    description: 'Docent is free and open source (BSL 1.1). Sign in to use your smartloop plan’s cloud models and AI search.',
+    description: 'Docent is free and open source (MIT). Sign in to use your smartloop plan’s cloud models and AI search.',
   },
 };
 

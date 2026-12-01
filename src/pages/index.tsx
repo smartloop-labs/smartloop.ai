@@ -27,7 +27,7 @@ const GROUPS: Group[] = [
         label: 'Coding agent',
         name: 'Docent',
         desc: 'Ask for a change and Docent writes it, checks it with your language servers and your build, and fixes what fails.',
-        facts: 'macOS · Linux · Windows · BSL 1.1',
+        facts: 'macOS · Linux · Windows · MIT',
         to: '/docent',
         logo: 'docent',
         points: ['Rust, Go, TypeScript, Python, C and C++', 'Runs commands once you approve them', 'MCP servers and web search'],
