@@ -75,7 +75,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Is docent free and open source?',
-    a: 'Yes. docent is MIT licensed, with the source on GitHub, and it is free to use with no account. Signing in is optional: it unlocks AI web search and the cloud models, which draw on a monthly allowance.',
+    a: 'Yes. docent is licensed under the Business Source License 1.1, with the source on GitHub, and it is free to use with no account. Signing in is optional: it unlocks AI web search and the cloud models, which draw on a monthly allowance.',
   },
   {
     q: 'Which models does docent use?',
@@ -130,7 +130,7 @@ export default function DocentTerminal(): ReactNode {
     operatingSystem: 'macOS, Linux, Windows',
     description: DESCRIPTION,
     url: 'https://smartloop.ai/docent',
-    license: 'https://opensource.org/licenses/MIT',
+    license: 'https://mariadb.com/bsl11/',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Organization', name: 'Smartloop Inc.', url: 'https://smartloop.ai' },
   };
@@ -160,7 +160,7 @@ export default function DocentTerminal(): ReactNode {
             <div className={styles.heroGlow} aria-hidden="true" />
             <div className={styles.heroInner}>
               <p className={styles.eyebrow}>
-                {docentVersion ? <>docent v{docentVersion} · open source · MIT</> : <>open source · MIT</>}
+                {docentVersion ? <>docent v{docentVersion} · open source · BSL 1.1</> : <>open source · BSL 1.1</>}
               </p>
               <h1 className={styles.heroTitle}>
                 Your local AI coding agent. <span className={styles.accent}>On open models.</span>
