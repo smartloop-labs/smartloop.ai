@@ -806,11 +806,14 @@ html,
 /* Tailwind's preflight puts code on the system monospace stack and loads
    after Infima, so docs code blocks never picked up --sl-mono. Helix Mono
    has no ligatures, so none are requested. */
+/* The family is spelled out here, not only reached through --sl-mono: the
+   production CSS minifier drops any @font-face whose family it cannot find
+   in a literal font-family declaration, and a custom property hides it. */
 html code,
 html kbd,
 html samp,
 html pre {
-  font-family: var(--sl-mono);
+  font-family: 'Helix Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-ligatures: none;
 }
 
