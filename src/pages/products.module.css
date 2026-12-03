@@ -146,6 +146,22 @@
   color: var(--sl-dim);
 }
 
+/* The pitches run to different lengths, so at the widths where one wraps
+   to an extra line the cards in a row reserve that line too, and their
+   points start at the same height. Measured against the current copy:
+   revisit these if a pitch changes length. */
+@media (min-width: 641px) and (max-width: 779px), (min-width: 1025px) and (max-width: 1199px) {
+  .desc {
+    min-height: calc(4 * 1.55em);
+  }
+}
+
+@media (min-width: 970px) and (max-width: 990px) {
+  .desc {
+    min-height: calc(3 * 1.55em);
+  }
+}
+
 /* Key points under the pitch. */
 .points {
   display: flex;
