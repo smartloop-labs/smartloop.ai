@@ -1,6 +1,2 @@
-import type { ReactNode } from 'react';
-import { ProductPricing } from '../../components/Pricing';
-
-export default function Pricing(): ReactNode {
-  return <ProductPricing product="docent" />;
-}
+// The old per-product pricing URL; redirects to /contact like /pricing.
+export { default } from '../pricing';

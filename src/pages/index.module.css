@@ -1045,346 +1045,6 @@ details[open] .faqQuestion::after {
   font-family: var(--sl-mono);
 }
 
-/* ===================== Pricing ===================== */
-.pricingGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-@media (max-width: 768px) {
-  .pricingGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/*
- * Align every card row (name / price / description / CTA / features label /
- * features) across the cards with subgrid, so the boxes read as one table
- * instead of two independently stacked columns. The .planDesc min-height below
- * is the fallback for browsers without subgrid.
- */
-@media (min-width: 769px) {
-  @supports (grid-template-rows: subgrid) {
-    .pricingGrid {
-      grid-template-rows: auto auto auto auto auto auto;
-      row-gap: 0;
-    }
-
-    .planCard {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 6;
-      row-gap: 0;
-    }
-
-    .planDesc {
-      min-height: 0;
-    }
-  }
-}
-
-.planCard {
-  background: var(--sl-panel);
-  border: 1px solid var(--sl-line);
-  border-radius: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.3s, background 0.3s, transform 0.2s;
-}
-
-/* Cards carry no padding of their own so the header rule can run edge to edge */
-.planCard > * {
-  padding-left: 30px;
-  padding-right: 30px;
-}
-
-.planCard:hover {
-  border-color: var(--sl-line-2);
-  transform: translateY(-2px);
-}
-
-.planCardFeatured {
-  border-color: var(--sl-accent);
-  box-shadow: 0 0 40px var(--sl-accent-wash);
-  position: relative;
-}
-
-.planCardFeatured:hover {
-  border-color: var(--sl-accent);
-}
-
-.planHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 22px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--sl-line);
-}
-
-.planName {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--sl-white);
-  margin: 0;
-}
-
-.planBadge {
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sl-accent);
-  background: var(--sl-accent-wash);
-  border: 1px solid var(--sl-accent);
-  border-radius: 0;
-  padding: 4px 10px;
-  line-height: 1;
-}
-
-.planPrice {
-  margin: 28px 0 0;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  color: var(--sl-white);
-}
-
-.planPriceAmount {
-  font-size: 2.75rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.planPriceUnit {
-  font-size: 0.9rem;
-  color: var(--sl-dim);
-}
-
-.planDesc {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--sl-dim);
-  margin: 14px 0 0;
-  /* Reserve two lines so the CTAs stay aligned across cards */
-  min-height: 3em;
-}
-
-@media (max-width: 768px) {
-  .planDesc {
-    min-height: 0;
-  }
-}
-
-.planCtaRow {
-  margin-top: 26px;
-}
-
-.planFeaturesLabel {
-  font-size: 0.8rem;
-  color: var(--sl-dim);
-  margin: 28px 0 0;
-}
-
-.planFeatures {
-  list-style: none;
-  margin: 0;
-  padding-top: 16px;
-  padding-bottom: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.planFeature {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.9rem;
-  color: var(--sl-fg);
-  line-height: 1.45;
-}
-
-.planFeatureCheck {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  letter-spacing: -0.02em;
-  color: var(--sl-dim);
-  flex-shrink: 0;
-}
-
-.planCardFeatured .planFeatureCheck {
-  color: var(--sl-btn-accent);
-}
-
-.planCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  background: var(--sl-line);
-  border: 1px solid var(--sl-btn-border);
-  color: var(--sl-white);
-  font-weight: 600;
-  font-size: 0.8rem;
-  padding: 14px 20px;
-  border-radius: var(--sl-btn-radius);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-
-.planCta:hover {
-  background: var(--sl-line-2);
-  border-color: var(--sl-btn-border-hover);
-  color: var(--sl-white);
-  text-decoration: none;
-}
-
-[data-theme='dark'] .planCta.planCtaFeatured {
-  background: var(--sl-btn-accent);
-  border-color: var(--sl-btn-accent);
-  color: var(--sl-on-accent);
-}
-
-[data-theme='dark'] .planCta.planCtaFeatured:hover {
-  background: var(--sl-btn-accent-hover);
-  border-color: var(--sl-btn-accent-hover);
-  color: var(--sl-on-accent);
-}
-
-/*
- * The band sits alone under two plan cards, one of them accented, and at the
- * plan cards' own border weight it read as washed out rather than as the
- * third offer. It carries a little more edge and its own surface step.
- */
-.enterpriseCard {
-  background: var(--sl-panel);
-  border: 1px solid var(--sl-line-2);
-  border-radius: 0;
-  padding: 40px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-@media (max-width: 768px) {
-  .enterpriseCard {
-    grid-template-columns: 1fr;
-    padding: 28px;
-  }
-}
-
-.enterpriseFeatures {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.enterpriseCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid var(--sl-btn-accent);
-  color: var(--sl-btn-accent);
-  font-weight: 600;
-  font-size: 0.8rem;
-  padding: 12px 28px;
-  border-radius: var(--sl-btn-radius);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-
-.enterpriseCta:hover {
-  background: var(--sl-btn-accent-wash);
-  border-color: var(--sl-btn-accent-hover);
-  color: var(--sl-btn-accent-hover);
-  text-decoration: none;
-}
-
-.pricingNote {
-  color: var(--sl-dim);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-/* ===================== Pricing light theme ===================== */
-[data-theme='light'] .planCard,
-[data-theme='light'] .enterpriseCard {
-  background: #f1f1f1;
-  border-color: rgba(204, 204, 204, 0.5);
-}
-
-[data-theme='light'] .enterpriseCard {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.1);
-}
-
-[data-theme='light'] .planCardFeatured {
-  border-color: var(--sl-btn-accent);
-}
-
-[data-theme='light'] .planName,
-[data-theme='light'] .planPrice {
-  color: #0a0a0a;
-}
-
-
-[data-theme='light'] .planHeader {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-
-[data-theme='light'] .planFeaturesLabel,
-[data-theme='light'] .planPriceUnit {
-  color: var(--sl-dim);
-}
-
-[data-theme='light'] .planFeatureCheck {
-  color: var(--sl-dim);
-}
-
-[data-theme='light'] .planCta {
-  background: rgba(0, 0, 0, 0.04);
-  color: #27272a;
-}
-
-[data-theme='light'] .planCta:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: #0a0a0a;
-}
-
-[data-theme='light'] .planCta.planCtaFeatured {
-  background: var(--sl-btn-accent);
-  border-color: var(--sl-btn-accent);
-  color: var(--sl-on-accent);
-}
-
-[data-theme='light'] .planCta.planCtaFeatured:hover {
-  background: var(--sl-btn-accent-hover);
-  border-color: var(--sl-btn-accent-hover);
-  color: var(--sl-on-accent);
-}
-
-[data-theme='light'] .pricingNote {
-  color: var(--sl-dim);
-}
-
 /* ===================== Light theme overrides ===================== */
 
 
@@ -1966,7 +1626,7 @@ details[open] .faqQuestion::after {
   padding-left: 22px;
 }
 
-/* Same bullet motif as the pricing and contact feature lists */
+/* Same bullet motif as the contact feature lists */
 .legalProse ul li::before {
   content: '[x]';
   position: absolute;
@@ -2761,7 +2421,7 @@ details[open] .faqQuestion::after {
 
 /* =====================================================================
    Soft surfaces — the home page's look, carried to the pages that share
-   this file (download, pricing, contact/partners, terms, privacy, early
+   this file (download, contact/partners, terms, privacy, early
    access). Same palette; only shape and weight change: rounded cards with
    soft shadows, pill badges, medium-weight titles, sentence-case buttons.
    Declared last so it wins over the square rules above at equal
@@ -2825,8 +2485,6 @@ details[open] .faqQuestion::after {
 
 /* Cards: rounded, softly lifted. */
 .downloadCard,
-.planCard,
-.enterpriseCard,
 .contactCard,
 .legalFooterCard,
 .docCard,
@@ -2834,11 +2492,6 @@ details[open] .faqQuestion::after {
   border-radius: var(--r-lg);
   border-color: var(--sl-line);
   box-shadow: var(--shadow-soft);
-}
-
-.planCardFeatured {
-  border-color: rgba(236, 72, 153, 0.45);
-  box-shadow: var(--shadow-soft), 0 0 60px -10px var(--sl-accent-wash);
 }
 
 .contactCard {
@@ -2900,8 +2553,6 @@ details[open] .faqQuestion::after {
 .primaryBtn,
 .contactSubmit,
 .legalFooterCta,
-.enterpriseCta,
-.planCta,
 .downloadCardAction,
 .studioBtn,
 .secondaryBtn {
@@ -2936,21 +2587,7 @@ details[open] .faqQuestion::after {
   overflow: hidden;
 }
 
-/* Feature and legal lists: a small check in a pink circle replaces the
-   terminal-style [x]. The [x] text stays in the markup, hidden, so the
-   lists read the same with styles off. */
-.planFeatureCheck {
-  position: relative;
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  border-radius: 50%;
-  background: var(--sl-accent-wash);
-  font-size: 0;
-  color: transparent;
-}
-
-.planFeatureCheck::after,
+/* Legal lists: a small check in a pink circle replaces the plain bullet. */
 .legalProse ul li::after {
   content: '';
   position: absolute;
@@ -2959,11 +2596,6 @@ details[open] .faqQuestion::after {
   border: solid var(--sl-accent-text);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
-}
-
-.planFeatureCheck::after {
-  left: 5.5px;
-  top: 3.5px;
 }
 
 .legalProse ul li::before {
@@ -2984,120 +2616,3 @@ details[open] .faqQuestion::after {
   padding-left: 26px;
 }
 
-[data-theme='light'] .planFeatureCheck,
-.planCardFeatured .planFeatureCheck {
-  color: transparent;
-}
-
-/* Pricing: one section per product */
-.pricingProductHead {
-  margin-bottom: 20px;
-}
-
-.pricingProductName {
-  font-family: var(--sl-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--sl-fg);
-  margin: 0 0 4px;
-}
-
-.pricingProductLine {
-  color: var(--sl-dim);
-  font-size: 0.92rem;
-  margin: 0;
-}
-
-.gpuTable {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-  font-size: 0.86rem;
-  display: table;
-}
-
-.gpuTable th,
-.gpuTable td {
-  text-align: left;
-  padding: 10px 12px;
-  border: none;
-  border-bottom: 1px solid var(--sl-line);
-  background: transparent;
-}
-
-.gpuTable th {
-  color: var(--sl-dim);
-  font-weight: 500;
-}
-
-.gpuTable td {
-  color: var(--sl-fg);
-}
-
-.gpuTable td:last-child,
-.gpuTable th:last-child {
-  text-align: right;
-}
-
-.gpuTable thead,
-.gpuTable tr,
-.gpuTable tr:nth-child(2n) {
-  background: transparent;
-  border: none;
-}
-
-@media (max-width: 560px) {
-  .gpuTable th:nth-child(3),
-  .gpuTable td:nth-child(3) {
-    display: none;
-  }
-}
-
-/* Pricing: one tab per product */
-.productTabs {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 4px;
-  border: 1px solid var(--sl-line);
-  border-radius: 999px;
-  background: var(--sl-panel);
-  overflow-x: auto;
-}
-
-.productTab {
-  padding: 8px 18px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--sl-dim);
-  font-family: var(--sl-display);
-  font-size: 0.9rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.productTab:hover {
-  color: var(--sl-white);
-}
-
-.productTabActive {
-  background: var(--sl-accent);
-  color: var(--sl-on-accent);
-}
-
-.productTabActive:hover {
-  color: var(--sl-on-accent);
-}
-
-@media (max-width: 480px) {
-  .productTab {
-    padding: 7px 12px;
-    font-size: 0.82rem;
-  }
-}

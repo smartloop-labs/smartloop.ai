@@ -38,7 +38,7 @@ npm start
 docs/                 Documentation pages (Markdown/MDX), one file per page
   templates/          Use-case templates (Legal, ...)
 sidebars.ts           Docs sidebar: the order and grouping of docs pages
-src/pages/            Site pages: home, download, pricing, contact, legal
+src/pages/            Site pages: home, download, contact, legal
 src/components/       React components shared by the pages
 src/css/              Global styles and theme variables
 src/utils/api.ts      Calls to the Smartloop API (contact form, downloads)
