@@ -17,7 +17,7 @@ function ProductMark({ product }: { product: 'studio' | 'docent' | 'gpushed' }) 
 }
 
 // One header on every page. Like anthropic.com, the toolbar is the company's
-// (products, docs, about); pricing is linked from the footer.
+// (products, docs, about).
 export default function Header() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -155,7 +155,7 @@ export default function Header() {
 											<ProductMark product="studio" />
 											<span className="sl-submenu__text">
 												<span className="sl-submenu__name">Docent Studio</span>
-												<span className="sl-submenu__desc">Your private AI assistant: documents, systems, skills</span>
+												<span className="sl-submenu__desc">Your private AI assistant: extracts, connects, generates</span>
 											</span>
 										</Link>
 										<a href="https://gpushed.dev" className="sl-menu__link sl-submenu__link" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>

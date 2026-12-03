@@ -13,7 +13,7 @@ AI search lets a project reach current information from the web, so answers refl
 There is nothing to set up and no API key to sign up for. Searches are proxied through Smartloop, so web search works as soon as you are signed in — on every device, with no per-machine configuration.
 
 :::info What it costs
-Search is the one metered part of Smartloop: every account gets a monthly allowance of searches, and you can buy more from your [dashboard](https://app.smartloop.ai/settings/websearch/). Everything else — the models, your documents, tools and skills — stays free and runs on your machine. See [Pricing](https://smartloop.ai/pricing) for details.
+Search is the one metered part of Smartloop: every account gets a monthly allowance of searches, and you can buy more from your [dashboard](https://app.smartloop.ai/settings/websearch/). Everything else — the models, your documents, tools and skills — stays free and runs on your machine. You can see plans in the app under Billing.
 :::
 
 ## Hybrid search

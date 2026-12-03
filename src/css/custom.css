@@ -249,7 +249,7 @@ html,
   --sl-toggle-muted: #a1a1aa;
 
   /* Button tokens — every bordered button on the site draws from these so the
-     hero, header, pricing CTAs and form submits share one border treatment. */
+     hero, header, CTAs and form submits share one border treatment. */
   --sl-btn-radius: 4px;
   --sl-btn-border: #3f3f46;
   --sl-btn-border-hover: #71717a;
@@ -453,7 +453,7 @@ body {
 
 /* ── header nav: same voice as the rest of the chrome (mono, lowercase) ──
    The casing is a text-transform rather than typed into the markup, so the
-   link still reads "Pricing" to a screen reader and in the source. */
+   link still reads "Docs" to a screen reader and in the source. */
 @media (min-width: 62em) {
   .sl-menu__list {
     gap: 26px;

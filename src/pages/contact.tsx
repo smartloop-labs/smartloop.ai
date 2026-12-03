@@ -13,8 +13,8 @@ import form from './index.module.css';
 import styles from './home.module.css';
 import local from './contact.module.css';
 
-// These mirror the Enterprise card on /pricing — someone arriving from that CTA
-// should land on the same four things, worded the same way.
+// What teams hire us for. The products are free, so this page is where
+// anyone weighing a rollout (or asking about price) starts.
 const topics: [string, string][] = [
 	['team', 'Rollout across your team'],
 	['server', 'Setting up your local AI infrastructure'],

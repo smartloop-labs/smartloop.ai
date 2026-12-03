@@ -1,53 +1,23 @@
-import { useEffect, type ReactNode } from 'react';
-import { useHistory, useLocation } from '@docusaurus/router';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
-import Link from '@docusaurus/Link';
-import { PRODUCTS, PricingLayout, pricingPath, type Product } from '../components/Pricing';
-import styles from './index.module.css';
+import { type ReactNode } from 'react';
+import Head from '@docusaurus/Head';
+import { Redirect } from '@docusaurus/router';
 
-// The overview: one card per product, each linking to its own pricing page
-// (/docent/pricing, /studio/pricing). Old tab links (/pricing#studio,
-// #docent) go to the matching page; #gpushed goes to gpushed.dev, which has
-// its own pricing (it bills through the smartloop account).
+/**
+ * The site no longer has a pricing page: Docent and Docent Studio are free,
+ * paid cloud-model plans are sold in the app, and teams talk to us. Kept as a
+ * redirect to /contact so existing inbound links (and anything already
+ * indexed) keep working.
+ */
 export default function Pricing(): ReactNode {
-  const location = useLocation();
-  const history = useHistory();
-  const brokenLinks = useBrokenLinks();
-  PRODUCTS.forEach((p) => brokenLinks.collectAnchor(p.id));
-  brokenLinks.collectAnchor('gpushed');
-
-  useEffect(() => {
-    const id = location.hash.replace('#', '');
-    if (id === 'gpushed') {
-      window.location.replace('https://gpushed.dev');
-      return;
-    }
-    if (PRODUCTS.some((p) => p.id === id)) history.replace(pricingPath(id as Product));
-  }, [location.hash, history]);
-
   return (
-    <PricingLayout
-      title="Pricing | Smartloop"
-      description="Smartloop pricing: Docent and Docent Studio are free, with Pro, Plus and Max plans for cloud models; gpushed GPUs from $0.88/hr, billed through your smartloop account."
-      canonical="https://smartloop.ai/pricing/"
-      current={null}
-    >
-      <div className={styles.pricingGrid}>
-        {PRODUCTS.map((p) => (
-          <div key={p.id} id={p.id} className={styles.planCard}>
-            <div className={styles.planHeader}>
-              <h3 className={styles.planName}>{p.name}</h3>
-            </div>
-            <p className={styles.planDesc}>{p.line}</p>
-            <p className={styles.planDesc}>{p.summary}</p>
-            <div className={styles.planCtaRow}>
-              <Link to={pricingPath(p.id)} className={styles.planCta}>
-                {p.name} pricing
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
-    </PricingLayout>
+    <>
+      <Head>
+        <title>Contact | Smartloop</title>
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href="https://smartloop.ai/contact/" />
+        <meta httpEquiv="refresh" content="0; url=/contact/" />
+      </Head>
+      <Redirect to="/contact/" />
+    </>
   );
 }

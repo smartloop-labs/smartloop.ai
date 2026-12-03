@@ -235,9 +235,9 @@ const DIRECT_PLATFORM: Record<
 /**
  * The hero's download button.
  *
- * A plate like Apple's download badge (white on dark pages, black on light),
- * with the platform mark leading a one-line label in our own type, so it
- * reads as our download rather than a store listing.
+ * The site's themed primary button — the accent plate .btnPrimary draws —
+ * with the platform mark leading a one-line label, so it reads as our
+ * download rather than a store listing.
  *
  * It points straight at the versioned installer on the CDN (dl.smartloop.ai),
  * baked in at build time — so unlike a store link it needs no account to
