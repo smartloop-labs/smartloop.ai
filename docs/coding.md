@@ -13,7 +13,7 @@ docent
 
 The work is split in two:
 
-- **The framework** is the engine, the same one behind Docent Studio. It takes a prompt with its sources and returns the best answer it can. Its orchestrator picks the model that answers and decides on its own whether to search the web, for code as for anything else. See [Model orchestration](./model-orchestration.md).
+- **Lantern**, the framework, is the engine, the same one behind Docent Studio. It takes a prompt with its sources and returns the best answer it can. Its orchestrator picks the model that answers and decides on its own whether to search the web, for code as for anything else. See [Model orchestration](./model-orchestration.md).
 - **Docent** is the harness around it. It builds the prompt from your folder, then takes the answer apart into files to write, checks to run and commands to run, and sends what happened back to the agent.
 
 So the models run on your machine, the same as for documents and chat, and only a web search query ever leaves it. See [Web search](./web-search.md).
@@ -32,7 +32,7 @@ Each coding turn, Docent sends the agent:
 2. The contents of the files the prompt concerns.
 3. Your request last, with how to answer it: from the files, with the web for what they don't tell, such as a library's current API.
 
-How much goes in follows the widest context window among the project's enabled models: about 60,000 characters for a 32k-token local model, up to 400,000 for a cloud model with a million. If the orchestrator picks a smaller model, the framework fits the prompt to that model's window by keeping the head and the tail and dropping the middle. That's why the file list, git state and manifests come first and the request closes the message: what's cut is file contents, never the question.
+How much goes in follows the widest context window among the project's enabled models: about 60,000 characters for a 32k-token local model, up to 400,000 for a cloud model with a million. If the orchestrator picks a smaller model, Lantern fits the prompt to that model's window by keeping the head and the tail and dropping the middle. That's why the file list, git state and manifests come first and the request closes the message: what's cut is file contents, never the question.
 
 ## Files in the reply
 

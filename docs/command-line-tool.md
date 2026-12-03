@@ -1,20 +1,8 @@
-import ThemedVideo from '@site/src/components/ThemedVideo';
-
 # Command reference
 
 **Docent**, powered by Smartloop, is your private AI assistant in the terminal: think Claude Code for your personal documents, running 100% locally. Chat with your PDFs and Office files, search the web, connect MCP servers, and set up your own local AI infrastructure: the agent, its models, and your projects. It started as the command line companion to Docent Studio and still works alongside it. If no local agent is running, Docent downloads the framework and models it needs and starts one itself.
 
 It installs as `docent`, and as `smartloop`, its old name, so existing commands and scripts keep working; the two are the same binary. For an overview, see the [Docent](/docent) page.
-
-<div className="doc-figure">
-<ThemedVideo
-  label="docent in a terminal: a welcome card with the Docent logo, the project, agent and versions, and commands to get started; typing /, which lists the commands, including /mcp; asking what clauses a mutual NDA should include; a status line above the prompt while the assistant works; then the answer with its web references and a line with the model, tokens and time"
-  sources={{
-    light: require('./cli-run-latte.mp4').default,
-    dark: require('./cli-run-mocha.mp4').default,
-  }}
-/>
-</div>
 
 ## Installation
 
@@ -56,7 +44,7 @@ The first command that needs the agent sets everything up. The steps show as a c
 □ Skills and connections
 ```
 
-1. **Start agent**: the agent is built into Docent, with GPU inference through Metal on macOS and Vulkan on Linux and Windows. It starts in the background on a free port it picks itself, writes that port to `~/.smartloop/server.port`, and logs to `~/.smartloop/server.log`. If Studio is already running the same framework version on the same home, Docent uses its agent instead.
+1. **Start agent**: the agent is built into Docent, with GPU inference through Metal on macOS and Vulkan on Linux and Windows. It starts in the background on a free port it picks itself, writes that port to `~/.smartloop/server.port`, and logs to `~/.smartloop/server.log`. If Studio is already running the same version of Lantern, the framework, on the same home, Docent uses its agent instead.
 2. **Embeddings**: the model behind document search.
 3. **Decision model, default project, load model**: the default `sl-mini` orchestration model is downloaded and loaded, and a default project is created.
 4. **Skills and connections**: the project's skills and connections are set up.
@@ -239,7 +227,7 @@ SMARTLOOP_API_URL=http://localhost:9000 docent agent status
 
 | Variable | Default | Effect |
 |---|---|---|
-| `SLP_HOME` | `~/.smartloop` | Where the framework, projects, models, and logs live. |
+| `SLP_HOME` | `~/.smartloop` | Where Lantern (the framework), projects, models, and logs live. |
 | `SLP_PORT` | a free port | Pin the local agent to this port instead. |
 | `SMARTLOOP_APP_URL` | `https://app.smartloop.ai` | Where `/login` signs you in. |
 
