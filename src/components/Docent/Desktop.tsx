@@ -13,7 +13,7 @@ import local from '../../pages/docent.module.css';
 // models, more, FAQ) so the two read as one product.
 
 const DESCRIPTION =
-  'Docent is your personal assistant for work. It produces documents, connects to your external systems and creates skills for the work you repeat, with open models sized for your machine. Your documents never leave it.';
+  'Docent is your personal assistant for work. It extracts what you need from your documents, connects to your external systems and generates new content, with open models sized for your machine. Your documents never leave it.';
 
 // The hero line under the headline, which already says "personal assistant
 // for work"; DESCRIPTION (search and social) keeps the full sentence.
@@ -23,15 +23,15 @@ const LEDE =
 // What it does, as chips under the lede: the hero shows the product, not
 // just a promise.
 const CHIPS: [string, string][] = [
-  ['doc', 'produces documents'],
+  ['doc', 'extracts from documents'],
   ['plug', 'connects your systems'],
-  ['spark', 'creates skills'],
+  ['spark', 'generates content'],
 ];
 
 const points: [string, string][] = [
-  ['Produces documents.', 'Reports, summaries, comparisons and drafts, written from your files and your systems, with every claim cited to its source.'],
+  ['Extracts from your documents.', 'Facts, figures, clauses and tables pulled out of your files, each answer pointing to the passage it came from.'],
   ['Connects to your systems.', 'Notion, Linear, Trello, monday.com and Canva in one click through MCP; any other server by URL.'],
-  ['Creates skills.', 'Turn the work you repeat into a skill, a markdown file the assistant runs. Type / to start one.'],
+  ['Generates new content.', 'Reports, summaries, comparisons and drafts, written from your files and your systems, with every claim cited to its source.'],
   ['Reads what you give it.', 'PDFs, Office files, scans and photos, indexed on your machine, with a vision model for the scans.'],
 ];
 
