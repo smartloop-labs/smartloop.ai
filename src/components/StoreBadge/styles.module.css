@@ -137,36 +137,26 @@
   transform: translateY(-1px);
 }
 
-/* The home page hero's button is the one exception: a solid plate like
-   Apple's download badge, which Apple swaps by ground. The site's default
-   ground is dark, so the white plate with black type shows until
-   [data-theme='light'] swaps in the black plate with white type and a thin
-   grey keyline. */
+/* The home page hero's button is the one exception: the site's themed primary
+   button (.btnPrimary in pages/home.module.css) — the accent plate with its
+   legible partner ink, from the theme's own tokens so it follows the theme. */
 .directCta,
 .directCta:hover,
 .directCta:focus-visible {
-  --dl-edge: #ffffff;
-  --dl-plate: #ffffff;
-  --dl-ink: #000000;
+  --dl-edge: var(--sl-accent);
+  --dl-plate: var(--sl-accent);
+  --dl-ink: var(--sl-on-accent);
+}
+
+.directCta {
+  font-weight: 500;
+  box-shadow: 0 8px 24px -10px rgba(236, 72, 153, 0.7);
 }
 
 .directCta:hover,
 .directCta:focus-visible {
-  --dl-edge: #e5e5e7;
-  --dl-plate: #e5e5e7;
-}
-
-[data-theme='light'] .directCta,
-[data-theme='light'] .directCta:hover,
-[data-theme='light'] .directCta:focus-visible {
-  --dl-edge: #a6a6a6;
-  --dl-plate: #000000;
-  --dl-ink: #ffffff;
-}
-
-[data-theme='light'] .directCta:hover,
-[data-theme='light'] .directCta:focus-visible {
-  --dl-plate: #1c1c1e;
+  --dl-edge: var(--sl-accent-soft);
+  --dl-plate: var(--sl-accent-soft);
 }
 
 .directCta:focus-visible,
