@@ -23,11 +23,7 @@ Windows (PowerShell):
 irm https://smartloop.ai/install.ps1 | iex
 ```
 
-Open a new terminal, then check that it's on your `PATH`:
-
-```sh
-docent --version
-```
+Open a new terminal so `docent` is on your `PATH`, then start it in a project as below.
 
 ### First run
 
@@ -38,9 +34,7 @@ cd my-project
 docent
 ```
 
-```
-> add a --verbose flag that prints each file as it's processed
-```
+<video src={require('./docent-coding.mp4').default} aria-label="Docent in a terminal: asked to add a --lines flag that also prints the line count, it writes a small TypeScript project, runs the build, fixes the failing build on its own, and finishes with the build and tests passing" autoPlay loop muted playsInline style={{width: '100%', borderRadius: '8px'}} />
 
 The first run sets everything up: it starts the local agent, downloads the embeddings and the `sl-mini` decision model, and creates a project for the folder. Progress shows as a checklist, and later runs skip whatever is already on disk.
 

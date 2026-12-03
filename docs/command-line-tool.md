@@ -32,11 +32,13 @@ irm https://smartloop.ai/install.ps1 | iex
 
 On macOS and Linux the binary goes to `~/.local/bin` (or `~/.cargo/bin` if a Rust toolchain already owns it). If that directory isn't on your `PATH`, the installer adds it to your shell's startup file. On Windows it goes to `%USERPROFILE%\.smartloop\bin` and is added to your user `PATH`.
 
-Open a new terminal after installing, then verify:
+Open a new terminal after installing, then start Docent:
 
 ```sh
-docent --version
+docent
 ```
+
+It opens the full-screen chat. The welcome card shows the project, the agent and the versions, so you can see at a glance that the install worked.
 
 Set `SMARTLOOP_CLI_INSTALL_DIR` to install elsewhere, or `SMARTLOOP_CLI_VERSION` to pin a specific release.
 
