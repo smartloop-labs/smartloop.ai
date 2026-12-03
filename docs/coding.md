@@ -7,9 +7,7 @@ cd my-project
 docent
 ```
 
-```
-> add a --verbose flag that prints each file as it's processed
-```
+<video src={require('./docent-coding.mp4').default} aria-label="Docent in a terminal: asked to add a --lines flag that also prints the line count, it writes a small TypeScript project, runs the build, fixes the failing build on its own, and finishes with the build and tests passing" autoPlay loop muted playsInline style={{width: '100%', borderRadius: '8px'}} />
 
 ## Engine and harness
 
