@@ -95,7 +95,7 @@ curl http://localhost:38540/health
 
 ### Available models
 
-The set of models changes as new ones are added, so rather than keeping a fixed list here, ask the agent which ones the orchestrator can choose from on this machine:
+The set of models changes as new ones are added, so rather than keeping a fixed list here, ask the agent which ones the orchestrator can choose from on this machine. In Docent, type `/models` (or press `Ctrl+O`); in Studio, press `Ctrl+Shift+M` or click **Auto** in the prompt box. Or query the API directly:
 
 ```bash
 curl http://localhost:38540/v1/models

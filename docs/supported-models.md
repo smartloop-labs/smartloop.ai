@@ -66,7 +66,12 @@ Cloud models run on Smartloop's hosted service. They are useful when a task need
 
 ## Keeping the list current
 
-The set of models grows as new ones are added, so the tables above may lag behind the latest release. To see exactly which models your installed version supports, ask the local agent:
+The set of models grows as new ones are added, so the tables above may lag behind the latest release. To see exactly which models your installed version supports:
+
+- **In Docent:** type `/models` (or press `Ctrl+O`). The list is live — it shows each model's capabilities, whether it fits your machine, and whether it's enabled.
+- **In Studio:** press `Ctrl+Shift+M`, or click **Auto** in the prompt box.
+
+To get the same list programmatically, ask the local agent's API:
 
 ```bash
 docent agent status                      # prints the agent's endpoint
