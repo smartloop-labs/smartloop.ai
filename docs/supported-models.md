@@ -26,7 +26,9 @@ These run entirely on your machine, quantized (generally `Q4_K_M`) so they fit o
 <!-- models:local:start -->
 | Model | Based on | Parameters | Context | Text | Reasoning | Vision | Tools |
 |---|---|---|---|---|---|---|---|
+| `qwen4-35b-a3b` | Qwen4-35B-A3B (Alibaba) | 55.5B | 1M | ✓ | ✓ | ✓ | ✓ |
 | `qwen3-coder-30b-a3b` | Qwen3-Coder-30B-A3B-Instruct (Alibaba) | 30.5B | 256K | ✓ | ✓ | — | ✓ |
+| `inkling-2-mini` | Inkling-2-Mini (Thinking Machines) | 26.1B | 1M | ✓ | ✓ | ✓ | ✓ |
 | `gemma-4-12b` | gemma-4-12B-it (Google DeepMind) | 11.9B | 256K | ✓ | ✓ | ✓ | ✓ |
 | `gemma4-e4b` | gemma-4-e4b-it (Google DeepMind) | 4B effective | — | ✓ | — | ✓ | ✓ |
 | `qwen3.5-4b` ⭐ | Qwen3.5-4B (Alibaba) | 4B | — | ✓ | ✓ | ✓ | ✓ |
