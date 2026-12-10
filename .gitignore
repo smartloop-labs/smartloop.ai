@@ -7,6 +7,7 @@
 # Generated files
 .docusaurus
 .cache-loader
+.docent/
 
 # Misc
 .DS_Store

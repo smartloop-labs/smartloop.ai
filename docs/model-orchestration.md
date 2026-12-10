@@ -67,7 +67,7 @@ Open the orchestration log with `Ctrl+Shift+L` to see each step of a request, wh
 
 Models generally run with `Q4_K_M` quantization, which keeps them small enough for everyday hardware with little loss in quality. We will adopt better compression methods as they become available and stable.
 
-The set of models grows as new use cases come up — to see which ones your machine has, [ask the local agent](./local-ai.md#available-models). To request a model, contact us at support@smartloop.ai.
+The set of models grows as new use cases come up — see [Supported Models](./supported-models.md) for the current list, or [ask the local agent](./local-ai.md#available-models) for the ones on your machine. To request a model, contact us at support@smartloop.ai.
 
 ## Memory management
 

@@ -29,6 +29,7 @@ const sidebars: SidebarsConfig = {
       items: ['documents', 'skills', 'memory', 'customizing-theme', 'best-practices'],
     },
     'model-orchestration',
+    'supported-models',
     'mcp-servers',
     'web-search',
     'local-ai',

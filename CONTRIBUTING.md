@@ -46,6 +46,23 @@ lets you edit in the browser and opens a pull request.
 - Give every image alt text that says what it shows.
 - Video goes in as MP4. Avoid GIFs over a couple of MB.
 
+## Updating the supported models page
+
+The tables in `docs/supported-models.md` are generated from the Docent agent's
+`/v1/models` endpoint — the same list users see. With Docent or Studio running,
+refresh them after a release that adds or changes models:
+
+```sh
+npm run update-models
+```
+
+The script only rewrites the page when the tables actually change, and stamps
+the date it did. To check for drift without writing (useful in CI):
+
+```sh
+node scripts/update-supported-models.mjs --check
+```
+
 ## Commits
 
 Write commit messages that say what the change does, in the imperative:
