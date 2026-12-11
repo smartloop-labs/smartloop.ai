@@ -38,7 +38,7 @@ docent
 
 The first run sets everything up: it starts the local agent, downloads the embeddings and the `sl-mini` decision model, and creates a project for the folder. Progress shows as a checklist, and later runs skip whatever is already on disk.
 
-Some models and hosted features such as [web search](./web-search.md) need a Smartloop account. Type `/login` in the chat to sign in through your browser.
+Some models need a Smartloop account. Type `/login` in the chat to sign in through your browser. [Web search](./web-search.md) works whether you are signed in or not — the model searches on its own when it needs information, and searches are included.
 
 ### Choosing models
 
