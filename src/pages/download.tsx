@@ -13,7 +13,10 @@ import {
   DirectDownloadBlock,
   SNAP_STORE_URL,
 } from '../components/StoreBadge';
+import Link from '@docusaurus/Link';
+import DocentInstall from '../components/DocentInstall';
 import styles from './index.module.css';
+import h from './home.module.css';
 
 function MacIcon() {
   return (
@@ -260,44 +263,73 @@ export default function Download(): ReactNode {
   return (
     <div id="app" className="body">
       <Head>
-        <title>Download Docent Studio | Smartloop</title>
-        <meta name="description" content="Download Docent Studio for Mac (.dmg), Windows (.exe), or Linux (.deb or Snap Store). See system requirements for macOS, Windows, and Linux." />
-        <meta property="og:title" content="Download Docent Studio | Smartloop" />
-        <meta property="og:description" content="Download Docent Studio for Mac (.dmg), Windows (.exe), or Linux (.deb or Snap Store). See system requirements for macOS, Windows, and Linux." />
+        <title>Download Docent | Smartloop</title>
+        <meta name="description" content="Download Docent Studio for Mac (.dmg), Windows (.exe), or Linux (.deb or Snap Store), or install the Docent coding agent in your terminal with one line. See system requirements for macOS, Windows, and Linux." />
+        <meta property="og:title" content="Download Docent | Smartloop" />
+        <meta property="og:description" content="Download Docent Studio for Mac (.dmg), Windows (.exe), or Linux (.deb or Snap Store), or install the Docent coding agent in your terminal with one line. See system requirements for macOS, Windows, and Linux." />
         <link rel="canonical" href="https://smartloop.ai/download/" />
       </Head>
       <div className="wrapper">
         <Header />
         <main className={styles.page}>
-          <section className="flex flex-col items-center text-center px-6 pt-28 md:pt-36 pb-2 max-w-5xl mx-auto w-full">
-            <span className={styles.comingSoonBadge}>Downloads</span>
-            <h1 className={`text-3xl md:text-5xl mt-4 mb-3 leading-tight ${styles.heroTitle}`}>
-              Docent <span className={styles.studioAccent}>Studio</span>
-            </h1>
-            {/* The version and platform line every download page carries, right
-                under the title. The download always serves the current build, so a
-                release the API did not return just drops the version. */}
-            <p className={styles.downloadMeta}>
-              {status === 'ready' ? `v${release.version} · ` : ''}macOS · Windows · Linux
-            </p>
-            <p className="text-zinc-300 max-w-xl mb-2">
-              Pick the build that matches your machine. No account needed — every download runs entirely on your device, and no data leaves your hardware.
-            </p>
+          {/* Same type as the home, Docent and Studio heroes (home.module.css),
+              so the page reads as one site. */}
+          <section className={`${h.shell} ${styles.dlHero}`}>
+            <div className={h.centerHead}>
+              <p className={h.eyebrow}>Downloads</p>
+              <h1 className={`${h.heroTitle} ${styles.dlTitle}`}>
+                Get <span className={h.accent}>Docent.</span>
+              </h1>
+              {/* The version and platform line every download page carries, right
+                  under the title. The download always serves the current build, so a
+                  release the API did not return just drops the version. */}
+              <p className={styles.downloadMeta}>
+                {status === 'ready' ? `Studio v${release.version} · ` : ''}macOS · Windows · Linux
+              </p>
+              <p className={h.sub}>
+                One local AI, two ways to use it: Docent Studio on your desktop, and Docent in your terminal for coding.
+                No account needed, and nothing leaves your machine.
+              </p>
+            </div>
           </section>
 
           {/* Studio downloads */}
-          <section className="px-6 pt-4 pb-10 max-w-5xl mx-auto w-full">
+          <section className={`${h.shell} ${styles.dlSection}`} id="studio">
+            <div className={`${h.centerHead} ${styles.dlHead}`}>
+              <p className={h.kicker}>Docent Studio · AI assistant</p>
+              <h2 className={`${h.h2} ${styles.dlH2}`}>On your desktop.</h2>
+              <p className={h.sub}>Pick the build that matches your machine.</p>
+            </div>
             <div className={styles.downloadGrid}>
               {studioCards.map((card) => (
                 <DownloadCard key={card.key} card={card} release={release} />
               ))}
             </div>
+            <p className={styles.dlNote}>
+              More memory means more room for the orchestrator to fit the right model for
+              the task — larger models stay resident instead of being swapped out.
+            </p>
           </section>
 
-          <p className="text-zinc-500 text-center px-6 pt-4 pb-16 text-sm max-w-2xl mx-auto">
-            More memory means more room for the orchestrator to fit the right model for
-            the task — larger models stay resident instead of being swapped out.
-          </p>
+          {/* Docent CLI: the coding agent installs from the terminal. */}
+          <section className={`${h.shell} ${styles.dlSection} ${styles.dlCoding}`} id="coding">
+            <div className={`${h.centerHead} ${styles.dlHead}`}>
+              <p className={h.kicker}>Docent · coding agent</p>
+              <h2 className={`${h.h2} ${styles.dlH2}`}>In your terminal.</h2>
+              <p className={h.sub}>
+                Ask for a change and Docent writes it, checks it with your language servers and your build, and fixes what
+                fails. One line installs it on macOS, Linux or Windows; then run <code>docent</code> in your project.
+              </p>
+            </div>
+            <DocentInstall location="download" variant="hero" />
+            <p className={styles.dlLinks}>
+              <Link to="/docent" className={h.textLink}>What Docent does</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/docs/coding" className={h.textLink}>Coding guide</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/docs/command-line-tool" className={h.textLink}>Command-line reference</Link>
+            </p>
+          </section>
 
           <Footer />
         </main>

@@ -2616,3 +2616,64 @@ details[open] .faqQuestion::after {
   padding-left: 26px;
 }
 
+
+/* ── /download: hero and sections in the home page's type ─ */
+/* Doubled classes: home.module.css's .shell (padding: 0 28px) can load after
+   this file and would otherwise reset the vertical padding. */
+.dlHero.dlHero {
+  padding-top: 150px;
+  text-align: center;
+}
+
+.dlTitle {
+  font-size: clamp(40px, 6vw, 72px);
+  margin-bottom: 18px;
+}
+
+.dlSection.dlSection {
+  padding-top: 72px;
+}
+
+.dlHead {
+  margin-bottom: 32px;
+}
+
+.dlH2 {
+  font-size: clamp(26px, 3.4vw, 40px);
+}
+
+.dlNote {
+  margin: 28px auto 0;
+  max-width: 62ch;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--sl-dim);
+}
+
+.dlCoding.dlCoding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 96px;
+}
+
+.dlCoding .dlHead {
+  align-self: stretch;
+}
+
+.dlLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-size: 0.9rem;
+  color: var(--sl-dim);
+}
+
+@media (max-width: 700px) {
+  .dlHero.dlHero {
+    padding-top: 112px;
+  }
+}
