@@ -7,6 +7,7 @@ import HeroDrift from '../components/HeroDrift';
 import DocentMark from '../components/DocentMark';
 import styles from './home.module.css';
 import p from './products.module.css';
+import { trackCta } from '../utils/analytics';
 
 // smartloop.ai is the company, the way 37signals sits over Basecamp and HEY:
 // the story, then what it makes. Docent is one product used two ways, like
@@ -158,21 +159,32 @@ export default function Home(): ReactNode {
           {/* ── Hero ───────────────────────────────────────── */}
           <section className={`${styles.hero} ${styles.heroHome}`}>
             <div className={styles.heroGlow} aria-hidden="true" />
-            <HeroDrift />
+            <HeroDrift compact />
             <div className={styles.heroInner}>
               <p className={styles.eyebrow}>smartloop · local-first AI research</p>
               <h1 className={styles.heroTitle}>
                 Frontier quality. <span className={styles.accent}>Local first.</span>
               </h1>
               <p className={styles.heroLede}>
-                We’re an AI research company. We make private software that runs on the computer you already own: a local AI
-                coding agent, a personal assistant for your work, and a GPU by the second when a job
-                outgrows your machine.
+                A local AI assistant and coding agent that runs on your machine. Docent reads your documents, writes and
+                checks your code, and keeps every prompt and file on the computer you already own.
               </p>
               <div className={styles.heroCta}>
                 <div className={styles.heroCtaRow}>
-                  <a href="#products" className={styles.btnPrimary}>what we make</a>
-                  <Link to="/contact/" className={styles.btnGhost}>talk to us</Link>
+                  <Link
+                    to="/download"
+                    className={styles.btnPrimary}
+                    onClick={() => trackCta('download', 'hero', '/download')}
+                  >
+                    Download for macOS, Windows, Linux
+                  </Link>
+                  <Link
+                    to="/docs/getting-started"
+                    className={styles.btnGhost}
+                    onClick={() => trackCta('read_docs', 'hero', '/docs/getting-started')}
+                  >
+                    Read the docs
+                  </Link>
                 </div>
               </div>
             </div>
@@ -229,8 +241,8 @@ export default function Home(): ReactNode {
               <h2 className={styles.closingTitle}>Start asking. <span className={styles.accent}>Locally.</span></h2>
               <p className={styles.sub}>Use Docent where you work: in your terminal for coding, or on your desktop with Docent Studio.</p>
               <div className={styles.closingCta}>
-                <Link to="/docent" className={styles.btnPrimary}>get docent</Link>
-                <Link to="/studio" className={styles.btnGhost}>docent studio</Link>
+                <Link to="/docent" className={styles.btnPrimary} onClick={() => trackCta('get_docent', 'closing', '/docent')}>get docent</Link>
+                <Link to="/studio" className={styles.btnGhost} onClick={() => trackCta('docent_studio', 'closing', '/studio')}>docent studio</Link>
               </div>
             </div>
             <div className={styles.partners}>

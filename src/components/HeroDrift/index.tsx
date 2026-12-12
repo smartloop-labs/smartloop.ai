@@ -20,8 +20,24 @@ export function Marquee({ items, reverse = false, slow = false }: { items: strin
   );
 }
 
-/** Model and hardware names drifting past both sides of the hero; wide screens only. */
-export default function HeroDrift(): ReactNode {
+/**
+ * Model and hardware names drifting past both sides of the hero; wide screens
+ * only. `compact` keeps one row a side (the home page, where the copy should
+ * dominate); the full three rows stay on the Studio page.
+ */
+export default function HeroDrift({ compact = false }: { compact?: boolean }): ReactNode {
+  if (compact) {
+    return (
+      <>
+        <div className={`${styles.heroDrift} ${styles.heroDriftLeft}`} aria-hidden="true">
+          <Marquee items={MODELS} slow />
+        </div>
+        <div className={`${styles.heroDrift} ${styles.heroDriftRight}`} aria-hidden="true">
+          <Marquee items={HARDWARE} reverse slow />
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div className={`${styles.heroDrift} ${styles.heroDriftLeft}`} aria-hidden="true">
@@ -37,4 +53,3 @@ export default function HeroDrift(): ReactNode {
     </>
   );
 }
-
