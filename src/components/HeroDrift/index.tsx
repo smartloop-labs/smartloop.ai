@@ -1,9 +1,13 @@
 import { type ReactNode } from 'react';
 import styles from '../../pages/home.module.css';
 
-// The open models we run and the machines we fit them to. They drift past
-// either side of the hero headline on the home and Studio pages.
-export const MODELS = ['Gemma 4', 'Qwen 3.5', 'Qwen2-VL', 'Ministral 3', 'sl-mini', 'Gemma 3', 'Qwen3', 'Phi'];
+// The models Docent runs, as listed in docs/supported-models.md (local, then
+// cloud), and the machines we fit them to. They drift past either side of the
+// hero headline on the home and Studio pages. Update with that page after
+// `npm run update-models`.
+export const LOCAL_MODELS = ['Qwen4 35B-A3B', 'Qwen3 Coder 30B', 'Inkling 2 Mini', 'Gemma 4 12B', 'Gemma 4 E4B', 'Qwen3.5 4B', 'Ministral 3 3B', 'Qwen2-VL 2B', 'Gemma 4 E2B', 'Qwen3.5 2B'];
+export const CLOUD_MODELS = ['Qwen3.8 27B', 'GLM 5.3', 'MiniMax M3', 'Qwen4 Max'];
+export const MODELS = [...LOCAL_MODELS, ...CLOUD_MODELS];
 export const HARDWARE = ['Apple Silicon', 'NVIDIA', 'AMD', 'Intel', 'Integrated graphics', 'Windows 11', 'Linux', 'macOS'];
 
 export function Marquee({ items, reverse = false, slow = false }: { items: string[]; reverse?: boolean; slow?: boolean }): ReactNode {
@@ -22,18 +26,19 @@ export function Marquee({ items, reverse = false, slow = false }: { items: strin
 
 /**
  * Model and hardware names drifting past both sides of the hero; wide screens
- * only. `compact` keeps one row a side (the home page, where the copy should
- * dominate); the full three rows stay on the Studio page.
+ * only. `compact` keeps one row a side of model names only (the home page,
+ * where the copy should dominate): every model we run, split across the two
+ * sides. The full three rows, with hardware, stay on the Studio page.
  */
 export default function HeroDrift({ compact = false }: { compact?: boolean }): ReactNode {
   if (compact) {
     return (
       <>
         <div className={`${styles.heroDrift} ${styles.heroDriftLeft}`} aria-hidden="true">
-          <Marquee items={MODELS} slow />
+          <Marquee items={MODELS.slice(0, 7)} slow />
         </div>
         <div className={`${styles.heroDrift} ${styles.heroDriftRight}`} aria-hidden="true">
-          <Marquee items={HARDWARE} reverse slow />
+          <Marquee items={MODELS.slice(7)} reverse slow />
         </div>
       </>
     );
