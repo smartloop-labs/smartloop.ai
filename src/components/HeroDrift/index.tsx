@@ -26,7 +26,7 @@ export function Marquee({ items, reverse = false, slow = false }: { items: strin
 
 /**
  * Model and hardware names drifting past both sides of the hero; wide screens
- * only. `compact` keeps three rows a side of model names only (the home page,
+ * only. `compact` keeps two rows a side of model names only (the home page,
  * where the copy should dominate): every model we run on each side, in a
  * different order on the right. The full three rows, with hardware, stay on the Studio page.
  */
@@ -37,12 +37,10 @@ export default function HeroDrift({ compact = false }: { compact?: boolean }): R
         <div className={`${styles.heroDrift} ${styles.heroDriftLeft}`} aria-hidden="true">
           <Marquee items={MODELS.slice(0, 7)} slow />
           <Marquee items={MODELS.slice(7)} reverse />
-          <Marquee items={MODELS.filter((_, i) => i % 2 === 0)} slow />
         </div>
         <div className={`${styles.heroDrift} ${styles.heroDriftRight}`} aria-hidden="true">
           <Marquee items={MODELS.slice(7).reverse()} reverse slow />
           <Marquee items={MODELS.slice(0, 7).reverse()} />
-          <Marquee items={MODELS.filter((_, i) => i % 2 === 1)} reverse slow />
         </div>
       </>
     );
