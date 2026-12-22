@@ -52,7 +52,7 @@ Out of the box, Docent has only `sl-mini`, the orchestration model that decides 
 Disabling a model also unloads it from memory, which is useful on a machine with less RAM.
 
 :::tip Recommended models for coding
-* **On your machine:** **Qwen3 Coder 30B A3B** (`qwen3-coder-30b-a3b`), a coding model with a 256k-token context window. **Qwen3.8 27B** (`qwen3.8-27b`) is built for coding too, and it runs in the cloud instead once you sign in. Both need plenty of memory; `/models` marks the models that fit your machine. On a smaller machine, start with **Qwen3.5 4B** (`qwen3.5-4b`).
+* **On your machine:** **Qwen3 Coder 30B A3B** (`qwen3-coder-30b-a3b`), a coding model with a 256k-token context window. **Qwen3.8 27B** (`qwen3.8-27b`) is built for coding too. Both need plenty of memory; `/models` marks the models that fit your machine. On a smaller machine, start with **Qwen3.5 4B** (`qwen3.5-4b`).
 * **In the cloud, with a Pro plan:** **GLM 5.3** (`glm-5.3`), **MiniMax M3** (`minimax-m3`), and **Qwen4 Max** (`qwen4-max`), large models built for coding and long agentic tasks, each with a context window of about a million tokens. That's room for much more of your project in every prompt.
 :::
 

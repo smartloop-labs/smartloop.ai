@@ -5,7 +5,7 @@ description: The models Docent and Docent Studio support — local models that r
 # Supported Models
 
 :::note[In Docent and Docent Studio]
-Both share the same model list. Enable the models you want with `/models` (or `Ctrl+O`) in Docent, and with `Ctrl+Shift+M` (or **Auto** in the prompt box) in Studio. The [orchestrator](./model-orchestration.md) picks between the enabled models for each step of a request.
+Both draw from the same model catalog, with a few Docent-only exceptions noted below. Enable the models you want with `/models` (or `Ctrl+O`) in Docent, and with `Ctrl+Shift+M` (or **Auto** in the prompt box) in Studio. The [orchestrator](./model-orchestration.md) picks between the enabled models for each step of a request.
 :::
 
 Smartloop supports two kinds of models:
@@ -28,6 +28,7 @@ These run entirely on your machine, quantized (generally `Q4_K_M`) so they fit o
 |---|---|---|---|---|---|---|---|
 | `qwen4-35b-a3b` | Qwen4-35B-A3B (Alibaba) | 55.5B | 1M | ✓ | ✓ | ✓ | ✓ |
 | `qwen3-coder-30b-a3b` | Qwen3-Coder-30B-A3B-Instruct (Alibaba) | 30.5B | 256K | ✓ | ✓ | — | ✓ |
+| `qwen3.8-27b` | Qwen3.8-27B (Alibaba) | 27.3B | 256K | ✓ | ✓ | ✓ | ✓ |
 | `inkling-2-mini` | Inkling-2-Mini (Thinking Machines) | 26.1B | 1M | ✓ | ✓ | ✓ | ✓ |
 | `gemma-4-12b` | gemma-4-12B-it (Google DeepMind) | 11.9B | 256K | ✓ | ✓ | ✓ | ✓ |
 | `gemma4-e4b` | gemma-4-e4b-it (Google DeepMind) | 4B effective | — | ✓ | — | ✓ | ✓ |
@@ -49,6 +50,8 @@ These run entirely on your machine, quantized (generally `Q4_K_M`) so they fit o
 
 `qwen2-vl-2b` is used exclusively for image processing by the orchestrator: it reads an image first, then hands its output to the model best able to analyze it — see the [ID card example](./model-orchestration.md#example-reading-an-id-card).
 
+`qwen4-35b-a3b` is available in **Docent only**. `inkling-2-mini` is available in both Docent and Docent Studio.
+
 ## Cloud models
 
 Cloud models run on Smartloop's hosted service. They are useful when a task needs more capability than your hardware can run locally.
@@ -56,13 +59,10 @@ Cloud models run on Smartloop's hosted service. They are useful when a task need
 <!-- models:cloud:start -->
 | Model | Based on | Parameters | Context | Text | Reasoning | Vision | Tools | Plan |
 |---|---|---|---|---|---|---|---|---|
-| `qwen3.8-27b` | Qwen3.8-27B (Alibaba) | 27.3B | 256K | ✓ | ✓ | ✓ | ✓ | Free |
 | `glm-5.3` | GLM 5.3 (Z.ai) | 744B (40B active) | 1M | ✓ | ✓ | — | ✓ | Pro |
 | `minimax-m3` | MiniMax M3 (MiniMax) | 428B (23B active) | 1M | ✓ | ✓ | ✓ | ✓ | Pro |
 | `qwen4-max` | Qwen4 Max (Smartloop) | 2400B (71B active) | 1M | ✓ | ✓ | ✓ | ✓ | Pro |
 <!-- models:cloud:end -->
-
-`qwen3.8-27b` is also available as a local model on machines with enough memory.
 
 ## Keeping the list current
 
