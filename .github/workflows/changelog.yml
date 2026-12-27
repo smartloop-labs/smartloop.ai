@@ -1,0 +1,51 @@
+# Adds a Docent Studio release to smartloop.ai/changelog. The last step of a
+# release sends its entry (docent-studio's changelog.yml, written by Copilot
+# from the git log); this commits it to src/data/changelog.json and deploys.
+# To reword one, edit that file in a pull request.
+name: Changelog
+
+on:
+  repository_dispatch:
+    types: [changelog-entry]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Add the entry
+        env:
+          ENTRY: ${{ toJSON(github.event.client_payload.entry) }}
+        run: |
+          printf '%s' "$ENTRY" > "$RUNNER_TEMP/entry.json"
+          node scripts/add-changelog-entry.mjs "$RUNNER_TEMP/entry.json"
+
+      # A push made with GITHUB_TOKEN starts no workflow, so the deploy is
+      # asked for.
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing new"; exit 0; fi
+          VERSION=$(jq -r .version "$RUNNER_TEMP/entry.json")
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Changelog: Docent Studio $VERSION"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy-pages.yml --ref main
