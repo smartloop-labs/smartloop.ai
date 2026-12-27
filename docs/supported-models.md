@@ -50,7 +50,7 @@ These run entirely on your machine, quantized (generally `Q4_K_M`) so they fit o
 
 `qwen2-vl-2b` is used exclusively for image processing by the orchestrator: it reads an image first, then hands its output to the model best able to analyze it — see the [ID card example](./model-orchestration.md#example-reading-an-id-card).
 
-`qwen4-35b-a3b` is available in **Docent only**. `inkling-2-mini` is available in both Docent and Docent Studio.
+`qwen4-35b-a3b` and `inkling-2-mini` are available in **Docent only**.
 
 ## Cloud models
 
