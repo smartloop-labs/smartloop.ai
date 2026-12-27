@@ -5,6 +5,8 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import HeroDrift from '../components/HeroDrift';
 import DocentMark from '../components/DocentMark';
+import { DirectDownloadButton } from '../components/StoreBadge';
+import useVisitorPlatform from '../hooks/useVisitorPlatform';
 import styles from './home.module.css';
 import p from './products.module.css';
 import { trackCta } from '../utils/analytics';
@@ -123,6 +125,8 @@ function renderGroup(g: Group): ReactNode {
 }
 
 export default function Home(): ReactNode {
+  const platform = useVisitorPlatform();
+
   // Campaign tags ride along to the download and sign-up pages.
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -170,13 +174,22 @@ export default function Home(): ReactNode {
               </p>
               <div className={styles.heroCta}>
                 <div className={styles.heroCtaRow}>
-                  <Link
-                    to="/download"
-                    className={styles.btnPrimary}
-                    onClick={() => trackCta('download', 'hero', '/download')}
-                  >
-                    Download for macOS, Windows, Linux
-                  </Link>
+                  {/* The visitor's own installer once the browser says which;
+                      the download page until then, and on phones. */}
+                  {platform && platform !== 'unknown' ? (
+                    <DirectDownloadButton
+                      platform={platform}
+                      onClick={(url) => trackCta('download', 'hero', url)}
+                    />
+                  ) : (
+                    <Link
+                      to="/download"
+                      className={styles.btnPrimary}
+                      onClick={() => trackCta('download', 'hero', '/download')}
+                    >
+                      Download
+                    </Link>
+                  )}
                   <Link
                     to="/docs/getting-started"
                     className={styles.btnGhost}
@@ -185,6 +198,16 @@ export default function Home(): ReactNode {
                     Read the docs
                   </Link>
                 </div>
+                <p className={styles.ctaAlt}>
+                  macOS, Windows, Linux ·{' '}
+                  <Link
+                    to="/download"
+                    className={styles.textLink}
+                    onClick={() => trackCta('all_downloads', 'hero', '/download')}
+                  >
+                    all downloads
+                  </Link>
+                </p>
               </div>
             </div>
           </section>
