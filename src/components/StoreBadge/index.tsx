@@ -254,9 +254,12 @@ const variantClass = (base: string, variant: ButtonVariant) =>
 export function DirectDownloadButton({
   platform,
   variant = 'primary',
+  onClick,
 }: {
   platform: DirectPlatform;
   variant?: ButtonVariant;
+  // Told the installer's URL, for the page's own analytics.
+  onClick?: (url: string) => void;
 }): ReactNode {
   const { mark, name, platform: releasePlatform, format } = DIRECT_PLATFORM[platform];
   const path = useInstallerUrl()(releasePlatform);
@@ -266,6 +269,7 @@ export function DirectDownloadButton({
       href={path}
       download
       className={variantClass(styles.directCta, variant)}
+      onClick={onClick && (() => onClick(path))}
       aria-label={`Download Docent Studio for ${name} (${format})`}
     >
       <Mark name={mark} />
