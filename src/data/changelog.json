@@ -1,0 +1,128 @@
+[
+  {
+    "version": "1.0.83",
+    "date": "2026-12-27",
+    "summary": "Dictation writes into the prompt as you speak.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Dictated sentences appear in the prompt each time you pause. Press Esc to cancel and put the prompt back."
+      },
+      {
+        "type": "improved",
+        "text": "The microphone button glows with your voice, and the prompt says when the app is listening."
+      },
+      {
+        "type": "improved",
+        "text": "A more accurate speech model is included, and words such as \"um\" are left out in English."
+      },
+      {
+        "type": "improved",
+        "text": "Settings is split into tabs, and explains what a web search sends and what stays on your computer."
+      },
+      {
+        "type": "fixed",
+        "text": "Silence and background noise are no longer turned into stray words such as \"Thank you.\""
+      }
+    ]
+  },
+  {
+    "version": "1.0.82",
+    "date": "2026-12-26",
+    "summary": "Reading aloud comes to every platform.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Have replies read aloud on Windows and Linux, not only on macOS."
+      }
+    ]
+  },
+  {
+    "version": "1.0.81",
+    "date": "2026-12-15",
+    "summary": "Listen to replies, and choose how voice works for you.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Have a reply read aloud on macOS. It starts while the reply is still being written."
+      },
+      {
+        "type": "new",
+        "text": "Pick a voice, hear a preview of it and set how fast it reads."
+      },
+      {
+        "type": "new",
+        "text": "Press Cmd+Shift+P to hear the latest reply, and again to stop."
+      },
+      {
+        "type": "new",
+        "text": "Choose which microphone to dictate with, and download a larger voice model."
+      },
+      {
+        "type": "improved",
+        "text": "Voice models are included with the app, and Settings shows the space they use."
+      },
+      {
+        "type": "improved",
+        "text": "A Get started card helps you choose a model."
+      }
+    ]
+  },
+  {
+    "version": "1.0.80",
+    "date": "2026-12-02",
+    "summary": "A fix for the app not starting.",
+    "changes": [
+      {
+        "type": "fixed",
+        "text": "The Mac App Store version no longer gets stuck on its opening screen."
+      },
+      {
+        "type": "fixed",
+        "text": "Anything left running from an earlier session that closed unexpectedly is now cleaned up at launch."
+      }
+    ]
+  },
+  {
+    "version": "1.0.79",
+    "date": "2026-12-02",
+    "summary": "A maintenance release with an updated AI engine.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Small fixes and maintenance."
+      }
+    ]
+  },
+  {
+    "version": "1.0.78",
+    "date": "2026-11-29",
+    "summary": "Speak your prompts, and let the assistant decide when to search the web.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Dictate a prompt with the microphone or a keyboard shortcut. Speech is turned into text on your computer."
+      },
+      {
+        "type": "new",
+        "text": "Save an image from a reply to your computer."
+      },
+      {
+        "type": "improved",
+        "text": "The assistant decides when to search the web, so there is no switch to turn on."
+      },
+      {
+        "type": "improved",
+        "text": "The model list shows what each model can work with, and leaves out coding models."
+      },
+      {
+        "type": "improved",
+        "text": "A new look, with an opening screen that shows each step as the app starts."
+      },
+      {
+        "type": "fixed",
+        "text": "Large images in a reply now fit the window."
+      }
+    ]
+  }
+]

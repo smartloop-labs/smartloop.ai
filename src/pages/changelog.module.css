@@ -1,0 +1,93 @@
+.download {
+  color: var(--sl-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Version and date in the margin, what changed beside them. */
+.release {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--sl-line);
+  /* Clear the fixed header when jumping to a version */
+  scroll-margin-top: 80px;
+}
+
+.version {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.version a {
+  color: var(--sl-white);
+  text-decoration: none;
+}
+
+.version a:hover {
+  color: var(--sl-accent-text);
+}
+
+.date {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--sl-dim);
+}
+
+.summary {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--sl-white);
+  max-width: 60ch;
+  margin: 0 0 20px;
+}
+
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.change {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--sl-fg);
+}
+
+.type {
+  justify-self: start;
+  font-family: var(--sl-mono);
+  font-size: 0.68rem;
+  color: var(--sl-dim);
+  border: 1px solid var(--sl-line-2);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+.typeNew {
+  color: var(--sl-accent-text);
+  border-color: currentColor;
+}
+
+@media (max-width: 768px) {
+  .release {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .change {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
