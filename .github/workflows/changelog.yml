@@ -1,7 +1,8 @@
-# Adds a Docent Studio release to smartloop.ai/changelog. The last step of a
-# release sends its entry (docent-studio's changelog.yml, written by Copilot
-# from the git log); this commits it to src/data/changelog.json and deploys.
-# To reword one, edit that file in a pull request.
+# Adds a release to its product's page under smartloop.ai/changelog. The last
+# step of a Docent Studio release sends its entry (docent-studio's
+# changelog.yml, written by Copilot from the git log); this commits it to
+# src/data/changelog/<product>.json and deploys. To reword one, edit that file
+# in a pull request.
 name: Changelog
 
 on:
@@ -43,9 +44,10 @@ jobs:
         run: |
           if git diff --quiet; then echo "Nothing new"; exit 0; fi
           VERSION=$(jq -r .version "$RUNNER_TEMP/entry.json")
+          PRODUCT=$(jq -r .product "$RUNNER_TEMP/entry.json")
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -am "Changelog: Docent Studio $VERSION"
+          git commit -am "Changelog: $PRODUCT $VERSION"
           git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run deploy-pages.yml --ref main

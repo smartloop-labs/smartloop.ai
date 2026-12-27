@@ -2,14 +2,20 @@ import type { ReactNode } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-// Written by the release (.github/workflows/changelog.yml), newest first.
-import changelog from '../data/changelog.json';
-import styles from './index.module.css';
-import c from './changelog.module.css';
+import Header from '../Header';
+import Footer from '../Footer';
+// Newest first. A release adds its own entry (.github/workflows/changelog.yml).
+import docent from '../../data/changelog/docent.json';
+import studio from '../../data/changelog/studio.json';
+import styles from '../../pages/index.module.css';
+import c from './styles.module.css';
 
-const DESCRIPTION = 'What is new, improved and fixed in each version of Docent Studio.';
+export type Product = 'docent' | 'studio';
+
+const PRODUCTS = {
+  docent: { name: 'Docent', releases: docent, download: '/download#coding' },
+  studio: { name: 'Docent Studio', releases: studio, download: '/download#studio' },
+};
 const LABELS: Record<string, string> = { new: 'New', improved: 'Improved', fixed: 'Fixed' };
 
 /** The date as written, in no visitor's time zone, so it never slips a day. */
@@ -22,15 +28,19 @@ function longDate(date: string): string {
   });
 }
 
-export default function Changelog(): ReactNode {
+export default function Changelog({ product }: { product: Product }): ReactNode {
+  const { name, releases, download } = PRODUCTS[product];
+  const title = `${name} changelog | Smartloop`;
+  const description = `What is new, improved and fixed in each version of ${name}.`;
+
   return (
     <div id="app" className="body">
       <Head>
-        <title>Changelog | Smartloop</title>
-        <meta name="description" content={DESCRIPTION} />
-        <meta property="og:title" content="Changelog | Smartloop" />
-        <meta property="og:description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://smartloop.ai/changelog/" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <link rel="canonical" href={`https://smartloop.ai/changelog/${product}/`} />
       </Head>
       <div className="wrapper">
         <Header />
@@ -38,12 +48,24 @@ export default function Changelog(): ReactNode {
           <section className="px-6 pt-28 md:pt-36 pb-10 max-w-5xl mx-auto w-full">
             <h1 className={styles.legalTitle}>Changelog</h1>
             <p className={styles.legalLead}>
-              What changed in each version of Docent Studio. <Link to="/download" className={c.download}>Get the latest version</Link>.
+              What changed in each version of {name}. <Link to={download} className={c.download}>Get the latest version</Link>.
             </p>
+            <nav className={c.products} aria-label="Product">
+              {(Object.keys(PRODUCTS) as Product[]).map((id) => (
+                <Link
+                  key={id}
+                  to={`/changelog/${id}`}
+                  className={`${c.product} ${id === product ? c.productCurrent : ''}`}
+                  aria-current={id === product ? 'page' : undefined}
+                >
+                  {PRODUCTS[id].name}
+                </Link>
+              ))}
+            </nav>
           </section>
 
           <section className="px-6 pb-20 max-w-5xl mx-auto w-full">
-            {changelog.map((release) => (
+            {releases.map((release) => (
               <article key={release.version} id={release.version} className={c.release}>
                 <div>
                   <h2 className={c.version}>

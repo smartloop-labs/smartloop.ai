@@ -141,11 +141,11 @@ const config = async (): Promise<Config> => {
           trackingID: 'G-29YVZ0FB66',
           anonymizeIP: true,
         },
-        // /support/ and the old pricing URLs are noindex redirects to
-        // /contact/ — keep them out of the sitemap so they never look like
+        // /support/, /changelog/ and the old pricing URLs are noindex
+        // redirects — keep them out of the sitemap so they never look like
         // competing pages.
         sitemap: {
-          ignorePatterns: ['/support/', '/pricing/', '/studio/pricing/', '/docent/pricing/'],
+          ignorePatterns: ['/support/', '/changelog/', '/pricing/', '/studio/pricing/', '/docent/pricing/'],
           // Search engines ignore changefreq and a flat 0.5 priority says
           // nothing, so drop both; lastmod (from git) is what they read.
           lastmod: 'date',

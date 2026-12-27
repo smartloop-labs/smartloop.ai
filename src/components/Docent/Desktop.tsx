@@ -163,7 +163,7 @@ export default function DocentDesktop(): ReactNode {
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
-            {release ? <>docent studio v{release.version} · runs on your device</> : <>runs on your device</>}
+            {release ? <>docent studio <Link to="/changelog/studio">v{release.version}</Link> · runs on your device</> : <>runs on your device</>}
           </p>
           <h1 className={styles.heroTitle}>
             Hand it the work. <span className={styles.accent}>It stays on your machine.</span>
