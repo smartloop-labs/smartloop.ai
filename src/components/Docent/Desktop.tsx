@@ -4,13 +4,11 @@ import Head from '@docusaurus/Head';
 import useLatestRelease from '../../hooks/useLatestRelease';
 import useVisitorPlatform from '../../hooks/useVisitorPlatform';
 import { DirectDownloadButton } from '../StoreBadge';
-import { Check } from './Terminal';
 import styles from '../../pages/home.module.css';
 import local from '../../pages/docent.module.css';
 
-// smartloop.ai/studio: Docent Studio, Docent on the desktop. Built on
-// the same sections as /docent (hero, demo, what it does, how it works,
-// models, more, FAQ) so the two read as one product.
+// smartloop.ai/studio: Docent Studio, Docent on the desktop. Its
+// sections run hero, demo, what it does, how it works, models, more, FAQ.
 
 const DESCRIPTION =
   'Docent is your personal assistant for work. It extracts what you need from your documents, connects to your external systems and generates new content, with open models sized for your machine. Your documents never leave it.';
@@ -115,6 +113,14 @@ const faqs = [
     a: 'Yes. Docent Studio runs models on-device, so your documents and conversations stay on your machine, and it works offline for most everyday tasks. AI search is the exception: it sends only a search query to find current web information, never your documents or conversation, and you can turn it off per project. Docent Studio sizes the models it runs to the memory your machine has. The minimum is an Apple Silicon Mac (M3 or newer) with 16 GB of unified memory, or a Windows 11 / Linux machine with 16 GB of RAM and a Vulkan-capable GPU — integrated Intel, AMD, or NVIDIA graphics all qualify, and the Vulkan runtime ships with the app. More memory is better.',
   },
 ];
+
+function Check(): ReactNode {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
 
 export default function DocentDesktop(): ReactNode {
   const platform = useVisitorPlatform();

@@ -1,0 +1,529 @@
+/* /docent: left-aligned and squared off, closer to a terminal than the home
+   page's soft cards. Colours are the site's --sl-* tokens; only the
+   recording's surround is dark in both themes, as the terminal in it is. */
+.shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.gap {
+  margin-top: 112px;
+}
+
+/* Clears the header when "Start coding" jumps here. */
+.anchor {
+  scroll-margin-top: 96px;
+}
+
+.last {
+  margin-bottom: 112px;
+}
+
+/* ── type ── */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  font-family: var(--sl-mono);
+  font-size: 0.78rem;
+  color: var(--sl-dim);
+}
+
+.label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--sl-accent);
+}
+
+.h2 {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--sl-display);
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--sl-white);
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  line-height: 1.65;
+  color: var(--sl-dim);
+}
+
+.shell h3 {
+  margin: 0;
+  font-family: var(--sl-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--sl-white);
+}
+
+.shell li p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--sl-dim);
+}
+
+.shell ul,
+.shell ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shell li {
+  margin: 0;
+}
+
+.shell p a[href][class] {
+  text-decoration: underline;
+  text-decoration-color: var(--sl-dim);
+  text-underline-offset: 3px;
+}
+
+.num {
+  font-family: var(--sl-mono);
+  font-size: 0.8rem;
+  color: var(--sl-accent-text);
+}
+
+/* ── hero ── */
+.hero {
+  padding: 148px 0 72px;
+}
+
+.eyebrow {
+  margin: 0 0 22px;
+  font-family: var(--sl-mono);
+  font-size: 0.78rem;
+  color: var(--sl-dim);
+}
+
+.title {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--sl-display);
+  font-size: clamp(38px, 6.2vw, 80px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--sl-white);
+}
+
+/* The headline's last words cool from ink to pink, like a lit wick. */
+.fade {
+  background: linear-gradient(90deg, var(--sl-white) 0%, var(--sl-accent) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for descenders inside the clipped box. */
+  padding-bottom: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lede {
+  margin: 26px 0 36px;
+  max-width: 62ch;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--sl-fg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  margin-top: 32px;
+  font-size: 0.92rem;
+}
+
+.button {
+  display: inline-flex;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 6px;
+  background: var(--sl-white);
+  color: var(--sl-ground);
+  font-weight: 500;
+}
+
+.button:hover {
+  background: var(--sl-accent);
+  color: var(--sl-on-accent);
+  text-decoration: none;
+}
+
+.buttonAlt {
+  padding: 10px 18px;
+  border: 1px solid var(--sl-line-2);
+  border-radius: 6px;
+  color: var(--sl-white);
+}
+
+.buttonAlt:hover {
+  border-color: var(--sl-accent);
+  color: var(--sl-white);
+  text-decoration: none;
+}
+
+.buttonAlt:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 3px;
+}
+
+.note {
+  margin: 22px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--sl-dim);
+}
+
+/* ── the recording, and the panel it runs into ── */
+.stage {
+  margin: 0;
+  padding: 28px 28px 0;
+  border-radius: 16px 16px 0 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(100deg, #3a1428, #17131b 45%, #2b1422);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #0c0c10;
+}
+
+.caption {
+  padding: 16px 0 18px;
+  font-family: var(--sl-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #b9b9c4;
+}
+
+.panel {
+  padding: 56px;
+  border: 1px solid var(--sl-line);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background: var(--sl-ink);
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.panel .points {
+  margin: 48px 0 72px;
+}
+
+.points svg,
+.iconRows svg {
+  color: var(--sl-accent-text);
+}
+
+.points h3 {
+  margin: 18px 0 8px;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--sl-line);
+}
+
+.rows li:last-child {
+  padding-bottom: 0;
+}
+
+/* ── models: heading low on the left, points in a grid ── */
+.models {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 56px;
+  padding: 56px;
+  border: 1px solid var(--sl-line);
+  border-radius: 16px;
+  background: var(--sl-ink);
+}
+
+.modelsHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.modelsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+}
+
+.modelsGrid svg {
+  color: var(--sl-accent-text);
+}
+
+.modelsGrid h3 {
+  margin: 18px 0 8px;
+}
+
+.modelsGrid code {
+  padding: 1px 5px;
+  border: 0;
+  background: var(--sl-accent-wash);
+  color: var(--sl-accent-text);
+  font-family: var(--sl-mono);
+  font-size: 0.86em;
+}
+
+/* ── heading left, detail right ── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 24px;
+  border-top: 1px solid var(--sl-line-2);
+}
+
+.table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.table tr,
+.table th,
+.table td {
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.table thead {
+  background: none;
+}
+
+.table thead tr,
+.table tbody tr:nth-child(n) {
+  border-bottom: 1px solid var(--sl-line);
+  background: none;
+}
+
+.table th,
+.table td {
+  padding: 15px 16px 15px 0;
+  font-weight: 400;
+}
+
+.table thead th {
+  padding-top: 0;
+  font-size: 0.84rem;
+  color: var(--sl-dim);
+}
+
+.table tbody th {
+  color: var(--sl-white);
+}
+
+.table td {
+  font-family: var(--sl-mono);
+  font-size: 0.82rem;
+  color: var(--sl-fg);
+}
+
+.iconRows li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 22px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--sl-line);
+}
+
+.iconRows li:first-child {
+  padding-top: 0;
+}
+
+.iconRows h3 {
+  margin-bottom: 6px;
+}
+
+/* ── get started ── */
+.shell .steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* Number, title, text and command line up across the three. */
+.steps li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--sl-line);
+  border-radius: 12px;
+  background: var(--sl-ink);
+}
+
+.steps code {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--sl-line);
+  border-radius: 7px;
+  background: var(--sl-ground);
+  color: var(--sl-white);
+  font-family: var(--sl-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── close ── */
+.close {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+  padding: 64px 72px;
+  border-radius: 16px;
+  border: 1px solid var(--sl-line);
+  background: radial-gradient(420px 340px at 170px 50%, rgba(236, 72, 153, 0.18), transparent 70%), var(--sl-ink);
+}
+
+.closeNote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--sl-dim);
+}
+
+.lantern {
+  width: 190px;
+  height: auto;
+}
+
+.frame {
+  fill: #0a0a0f;
+}
+
+[data-theme='dark'] .frame {
+  fill: #4a4350;
+}
+
+.fire {
+  fill: #facc15;
+}
+
+.closeText {
+  display: grid;
+  gap: 28px;
+}
+
+@media (max-width: 960px) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .models,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .shell .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 0 18px;
+  }
+
+  .gap {
+    margin-top: 80px;
+  }
+
+  .last {
+    margin-bottom: 72px;
+  }
+
+  .hero {
+    padding: 112px 0 48px;
+  }
+
+  .stage {
+    padding: 10px 10px 0;
+  }
+
+  .panel,
+  .models {
+    padding: 32px 22px;
+  }
+
+  .points,
+  .modelsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .rows li p {
+    grid-column: 2;
+  }
+
+  /* Each language becomes a small block instead of three tight columns. */
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    padding: 14px 0;
+  }
+
+  .table th,
+  .table td {
+    padding: 2px 0;
+  }
+
+  .close {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 36px 24px;
+  }
+
+  .lantern {
+    width: 96px;
+  }
+}
