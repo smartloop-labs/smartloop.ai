@@ -11,6 +11,8 @@ export const installCommands: Record<Shell, string> = {
   windows: 'irm https://smartloop.ai/install.ps1 | iex',
 };
 
+const SHELLS: [Shell, string][] = [['unix', 'macOS / Linux'], ['windows', 'Windows']];
+
 function CopyIcon({ done }: { done: boolean }): ReactNode {
   const props = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
   return done
@@ -32,11 +34,16 @@ export function useInstallShell(): Shell {
   return shell;
 }
 
-// The install line for the visitor's platform, with a copy button. No
-// platform switch: the shell is detected. `location` tags the copy event in
-// analytics (homepage vs /docent); `variant="hero"` centres it.
-export default function DocentInstall({ location = 'home', variant = 'card' }: { location?: string; variant?: 'card' | 'hero' }): ReactNode {
-  const shell = useInstallShell();
+// The install line for the visitor's platform, with a copy button. The shell
+// is detected. `location` tags the copy event in
+// analytics (homepage vs /docent); and
+// `variant="prompt"` sets it like docent's own prompt, a line between two
+// rules with the hints under it. The hints switch platform, for reading the
+// page on one machine and installing on another.
+export default function DocentInstall({ location = 'home', variant = 'card' }: { location?: string; variant?: 'card' | 'prompt' }): ReactNode {
+  const detected = useInstallShell();
+  const [picked, setPicked] = useState<Shell | null>(null);
+  const shell = picked ?? detected;
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -51,7 +58,7 @@ export default function DocentInstall({ location = 'home', variant = 'card' }: {
   };
 
   return (
-    <div className={`${styles.install} ${variant === 'hero' ? styles.hero : ''}`}>
+    <div className={`${styles.install} ${variant === 'card' ? '' : styles[variant]}`}>
       <div className={styles.installRow}>
         <code><span>{shell === 'windows' ? '>' : '$'}</span>{installCommands[shell]}</code>
         <button
@@ -62,8 +69,16 @@ export default function DocentInstall({ location = 'home', variant = 'card' }: {
           title={copied ? 'Copied' : 'Copy'}
         >
           <CopyIcon done={copied} />
+          {variant === 'prompt' && <span>{copied ? 'copied' : 'copy'}</span>}
         </button>
       </div>
+      {variant === 'prompt' && (
+        <div className={styles.shells} role="group" aria-label="Platform">
+          {SHELLS.map(([id, name]) => (
+            <button key={id} type="button" aria-pressed={shell === id} onClick={() => setPicked(id)}>{name}</button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

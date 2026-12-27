@@ -138,25 +138,24 @@
 }
 
 /* The home page hero's button is the one exception: the site's themed primary
-   button (.btnPrimary in pages/home.module.css) — the accent plate with its
-   legible partner ink, from the theme's own tokens so it follows the theme. */
+   button (.btnPrimary in pages/home.module.css): ink, turning pink on hover, from the theme's own tokens so it follows the theme. */
 .directCta,
+.directCta:hover,
+.directCta:focus-visible {
+  --dl-edge: var(--sl-white);
+  --dl-plate: var(--sl-white);
+  --dl-ink: var(--sl-ground);
+}
+
+.directCta {
+  font-weight: 500;
+}
+
 .directCta:hover,
 .directCta:focus-visible {
   --dl-edge: var(--sl-accent);
   --dl-plate: var(--sl-accent);
   --dl-ink: var(--sl-on-accent);
-}
-
-.directCta {
-  font-weight: 500;
-  box-shadow: 0 8px 24px -10px rgba(236, 72, 153, 0.7);
-}
-
-.directCta:hover,
-.directCta:focus-visible {
-  --dl-edge: var(--sl-accent-soft);
-  --dl-plate: var(--sl-accent-soft);
 }
 
 .directCta:focus-visible,

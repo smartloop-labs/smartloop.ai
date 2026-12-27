@@ -374,10 +374,6 @@ html,
      light mode on fallbacks). */
   --sl-mono: 'Helix Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sl-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  /* Marketing headlines: a tight sans, with the accent phrase in a serif
-     italic (home.module.css). Body text stays on --sl-display. */
-  --sl-headline: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-  --sl-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 }
 
 [data-theme='dark'] {
@@ -589,9 +585,9 @@ body {
     background: var(--sl-accent-wash);
   }
 
-  /* The page's headline face (Inter Tight), like the product cards' names. */
+  /* The headline face, like the product cards' names. */
   .sl-submenu__name {
-    font-family: var(--sl-headline);
+    font-family: var(--sl-display);
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -817,9 +813,7 @@ html pre {
   font-variant-ligatures: none;
 }
 
-/* Headings in the landing page's headline face (Inter Tight, 600, set
-   tight), so the docs read as the same site; body text stays on
-   --sl-display, as it does there. Tailwind's preflight unsets heading
+/* Headings set like the landing pages', so the docs read as the same site. Tailwind's preflight unsets heading
    weight (it inherits from body), which is why --ifm-heading-font-weight
    alone left them at 400. */
 .markdown h1,
@@ -828,7 +822,7 @@ html pre {
 .markdown h4,
 .markdown h5,
 .markdown h6 {
-  font-family: var(--sl-headline);
+  font-family: var(--sl-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--sl-white);

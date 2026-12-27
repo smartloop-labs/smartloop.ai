@@ -1,14 +1,14 @@
-/* /contact in the site's current layout: the hero glow behind a two-column
-   pitch and form. The header floats over the top, so the section clears it. */
+/* /contact in the site's current layout: a two-column pitch
+   and form. The header floats over the top, so the section clears it. */
 
 .wrap {
   position: relative;
-  padding: 150px 24px 96px;
+  padding: 148px 28px 96px;
 }
 
 .grid {
   position: relative;
-  max-width: 1080px;
+  max-width: 1124px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -17,21 +17,19 @@
 }
 
 .accent {
-  font-family: var(--sl-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1em;
-  letter-spacing: -0.01em;
-  color: var(--sl-accent);
+  background: linear-gradient(90deg, var(--sl-white) 0%, var(--sl-accent) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .title {
   margin: 0 0 20px;
-  font-family: var(--sl-headline);
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 600;
+  font-family: var(--sl-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
   color: var(--sl-white);
 }
 
@@ -130,15 +128,12 @@
   color: var(--sl-accent-text);
 }
 
-/* The form card: a hairline that warms to the brand pink at one corner. */
+/* The form card. */
 .card {
   padding: 28px;
   border-radius: var(--r-xl);
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--sl-panel), var(--sl-panel)) padding-box,
-    linear-gradient(140deg, rgba(236, 72, 153, 0.55), var(--sl-line) 45%, var(--sl-line)) border-box;
-  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--sl-line);
+  background: var(--sl-ink);
 }
 
 /* Softer, rounder fields inside the card. */

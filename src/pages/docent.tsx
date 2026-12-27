@@ -5,7 +5,6 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import DocentTerminal from '../components/Docent/Terminal';
 import styles from './home.module.css';
-import local from './docent.module.css';
 
 // smartloop.ai/docent: Docent, your local AI coding agent.
 // Docent Studio, Docent on the desktop, has its own page at /studio so each
@@ -30,9 +29,7 @@ export default function Docent(): ReactNode {
         <Header />
         <main className={styles.page}>
           <span id="coding" aria-hidden="true" />
-          <div className={local.modeBody}>
-            <DocentTerminal />
-          </div>
+          <DocentTerminal />
 
           <Footer />
         </main>

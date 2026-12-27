@@ -86,18 +86,15 @@
 
 .label {
   font-family: var(--sl-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.74rem;
   color: var(--c-accent);
 }
 
 .name {
-  /* The page's headline face (Inter Tight), so card names match the
-     headings around them. */
-  font-family: var(--sl-headline);
+  /* The headline face, so card names match the headings around them. */
+  font-family: var(--sl-display);
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--sl-white);
 }

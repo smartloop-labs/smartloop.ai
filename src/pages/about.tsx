@@ -43,7 +43,6 @@ export default function About(): ReactNode {
         <main className={styles.page}>
           {/* ── Hero ───────────────────────────────────────── */}
           <section className={styles.hero}>
-            <div className={styles.heroGlow} aria-hidden="true" />
             <div className={styles.heroInner}>
               <p className={styles.eyebrow}>who we are</p>
               <h1 className={styles.heroTitle}>
@@ -99,7 +98,7 @@ export default function About(): ReactNode {
           {/* ── Talk to us ─────────────────────────────────── */}
           <section className={`${styles.shell} ${local.lastSection}`}>
             <div className={styles.section}>
-              <div className={styles.centerHead}>
+              <div>
                 <p className={styles.kicker}>Talk to us</p>
                 <h2 className={styles.h2}>You’ll hear from the people who build it.</h2>
                 <p className={styles.sub}>

@@ -1,33 +1,5 @@
-/* /docent only: tweaks on top of home.module.css. */
-
-/* Get started: rows like "How it works", the command in a roomy box of
-   its own beside each step. Long commands wrap rather than clip. */
-.stepRow {
-  align-items: center !important;
-}
-
-.stepRow .loopNum {
-  align-self: start;
-  padding-top: 5px;
-}
-
-.stepRow h3 {
-  margin: 0 0 6px !important;
-}
-
-.stepCode {
-  display: block;
-  padding: 16px 18px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-  border: 1px solid var(--sl-line);
-  border-radius: 12px;
-  background: var(--sl-panel);
-  font-family: var(--sl-mono);
-  font-size: 0.86rem;
-  color: var(--sl-white);
-}
+/* /studio only: tweaks on top of home.module.css. (/docent has its own
+   sheet, components/Docent/terminal.module.css.) */
 
 /* The page ends here, so leave room above the footer. */
 .lastSection {
@@ -69,47 +41,6 @@
   margin: 0;
 }
 
-/* ── languages table ── */
-.table {
-  margin-top: 36px;
-  border: 1px solid var(--sl-line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--sl-panel);
-}
-
-.tableHead,
-.tableRow {
-  display: grid;
-  grid-template-columns: 1.1fr 1.4fr 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 12px 20px;
-}
-
-.tableHead {
-  font-family: var(--sl-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sl-dim);
-  border-bottom: 1px solid var(--sl-line);
-}
-
-.tableRow + .tableRow {
-  border-top: 1px solid var(--sl-line);
-}
-
-.tableRow span {
-  color: var(--sl-white);
-  font-size: 0.92rem;
-}
-
-.tableRow code {
-  justify-self: start;
-  font-size: 0.8rem;
-}
-
 /* ── model / platform cards ── */
 .cards {
   margin-top: 36px;
@@ -141,19 +72,8 @@
     row-gap: 8px;
   }
 
-  .loop li p,
-  .stepCode {
+  .loop li p {
     grid-column: 2;
-  }
-
-  .tableHead,
-  .tableRow {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .tableHead {
-    display: none;
   }
 }
 
@@ -198,31 +118,13 @@
   }
 }
 
-/* Product heroes carry a full sentence, not the home page's three words, so
-   they take a somewhat smaller headline than the home hero's 92px. */
-.modeBody h1 {
-  max-width: 20ch;
-  margin-left: auto;
-  margin-right: auto;
-  font-size: clamp(36px, 5.6vw, 78px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.modeBody h1 + p {
-  max-width: 54ch;
-  font-size: 1.02rem;
-}
-
 /* Capability chips under a product hero's lede. */
 .chips {
   list-style: none;
-  margin: 24px auto 0;
+  margin: 26px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
 }
 
@@ -231,7 +133,7 @@
   align-items: center;
   gap: 7px;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid var(--sl-line);
   background: var(--sl-panel);
   font-family: var(--sl-mono);

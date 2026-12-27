@@ -1,7 +1,6 @@
 /* The Docent install one-liner for the visitor's platform: one command bar
    with an icon-only copy button, so the command is what reads first.
-   Left-aligned by default (it sits in a text column on the homepage);
-   the hero variant centres it. */
+   Left-aligned by default (it sits in a text column). */
 .install {
   display: flex;
   flex-direction: column;
@@ -11,11 +10,6 @@
   max-width: 560px;
   min-width: 0;
   box-sizing: border-box;
-}
-
-.hero {
-  max-width: 600px;
-  align-items: center;
 }
 
 .installRow {
@@ -50,10 +44,6 @@
   color: var(--sl-white);
 }
 
-.hero .installRow code {
-  font-size: 0.92rem;
-}
-
 .installRow code span {
   color: var(--sl-accent-text);
   margin-right: 10px;
@@ -82,8 +72,86 @@
 }
 
 @media (max-width: 640px) {
-  .installRow code,
-  .hero .installRow code {
+  .installRow code {
     font-size: 0.78rem;
+  }
+}
+
+/* The prompt variant: docent's own prompt, a line between two rules with
+   the hints under it. No box. */
+.prompt {
+  max-width: 680px;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.prompt .installRow,
+[data-theme='dark'] .prompt .installRow {
+  padding: 18px 0;
+  border-width: 1px 0;
+  border-color: var(--sl-line-2);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.prompt .installRow code {
+  font-size: 1.06rem;
+}
+
+.prompt .copy {
+  gap: 8px;
+  width: auto;
+  height: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--sl-mono);
+  font-size: 0.8rem;
+}
+
+.shells {
+  display: flex;
+  gap: 22px;
+}
+
+.shells button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: var(--sl-mono);
+  font-size: 0.8rem;
+  color: var(--sl-dim);
+  cursor: pointer;
+}
+
+.shells button:hover {
+  color: var(--sl-white);
+}
+
+.shells button[aria-pressed='true'] {
+  color: var(--sl-accent-text);
+}
+
+.shells button[aria-pressed='true']::before {
+  content: '■ ';
+}
+
+.shells button:focus-visible,
+.copy:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  /* Wraps, so the end of the command is never hidden. */
+  .prompt .installRow code {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    white-space: normal;
+  }
+
+  .prompt .copy span {
+    display: none;
   }
 }

@@ -4,13 +4,11 @@ import Head from '@docusaurus/Head';
 import useLatestRelease from '../../hooks/useLatestRelease';
 import useVisitorPlatform from '../../hooks/useVisitorPlatform';
 import { DirectDownloadButton } from '../StoreBadge';
-import { Check } from './Terminal';
 import styles from '../../pages/home.module.css';
 import local from '../../pages/docent.module.css';
 
-// smartloop.ai/studio: Docent Studio, Docent on the desktop. Built on
-// the same sections as /docent (hero, demo, what it does, how it works,
-// models, more, FAQ) so the two read as one product.
+// smartloop.ai/studio: Docent Studio, Docent on the desktop. Its
+// sections run hero, demo, what it does, how it works, models, more, FAQ.
 
 const DESCRIPTION =
   'Docent is your personal assistant for work. It extracts what you need from your documents, connects to your external systems and generates new content, with open models sized for your machine. Your documents never leave it.';
@@ -116,6 +114,14 @@ const faqs = [
   },
 ];
 
+function Check(): ReactNode {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
 export default function DocentDesktop(): ReactNode {
   const platform = useVisitorPlatform();
   const { release } = useLatestRelease();
@@ -155,7 +161,6 @@ export default function DocentDesktop(): ReactNode {
       </Head>
 
       <section className={styles.hero}>
-        <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
             {release ? <>docent studio v{release.version} · runs on your device</> : <>runs on your device</>}
