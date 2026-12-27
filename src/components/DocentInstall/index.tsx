@@ -36,11 +36,11 @@ export function useInstallShell(): Shell {
 
 // The install line for the visitor's platform, with a copy button. The shell
 // is detected. `location` tags the copy event in
-// analytics (homepage vs /docent); `variant="hero"` centres it, and
+// analytics (homepage vs /docent); and
 // `variant="prompt"` sets it like docent's own prompt, a line between two
 // rules with the hints under it. The hints switch platform, for reading the
 // page on one machine and installing on another.
-export default function DocentInstall({ location = 'home', variant = 'card' }: { location?: string; variant?: 'card' | 'hero' | 'prompt' }): ReactNode {
+export default function DocentInstall({ location = 'home', variant = 'card' }: { location?: string; variant?: 'card' | 'prompt' }): ReactNode {
   const detected = useInstallShell();
   const [picked, setPicked] = useState<Shell | null>(null);
   const shell = picked ?? detected;

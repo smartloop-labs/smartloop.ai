@@ -161,7 +161,6 @@ export default function DocentDesktop(): ReactNode {
       </Head>
 
       <section className={styles.hero}>
-        <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
             {release ? <>docent studio v{release.version} · runs on your device</> : <>runs on your device</>}

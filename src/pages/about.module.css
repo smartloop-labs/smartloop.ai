@@ -1,7 +1,6 @@
 /* About page: the story column. Everything else comes from home.module.css. */
 .story {
-  max-width: 680px;
-  margin: 0 auto;
+  max-width: 760px;
 }
 
 .storyLead {
@@ -21,13 +20,11 @@
 }
 
 .ctaRow {
-  justify-content: center;
   margin-top: 32px;
 }
 
 .picture {
-  max-width: 1080px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 /* Room between the closing call to action and the footer rule. */

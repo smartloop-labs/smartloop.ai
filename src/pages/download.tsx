@@ -275,9 +275,9 @@ export default function Download(): ReactNode {
           {/* Same type as the home, Docent and Studio heroes (home.module.css),
               so the page reads as one site. */}
           <section className={`${h.shell} ${styles.dlHero}`}>
-            <div className={h.centerHead}>
+            <div>
               <p className={h.eyebrow}>Downloads</p>
-              <h1 className={`${h.heroTitle} ${styles.dlTitle}`}>
+              <h1 className={h.heroTitle}>
                 Get <span className={h.accent}>Docent.</span>
               </h1>
               {/* The version and platform line every download page carries, right
@@ -295,9 +295,9 @@ export default function Download(): ReactNode {
 
           {/* Studio downloads */}
           <section className={`${h.shell} ${styles.dlSection}`} id="studio">
-            <div className={`${h.centerHead} ${styles.dlHead}`}>
+            <div className={styles.dlHead}>
               <p className={h.kicker}>Docent Studio · AI assistant</p>
-              <h2 className={`${h.h2} ${styles.dlH2}`}>On your desktop.</h2>
+              <h2 className={h.h2}>On your desktop.</h2>
               <p className={h.sub}>Pick the build that matches your machine.</p>
             </div>
             <div className={styles.downloadGrid}>
@@ -313,15 +313,15 @@ export default function Download(): ReactNode {
 
           {/* Docent CLI: the coding agent installs from the terminal. */}
           <section className={`${h.shell} ${styles.dlSection} ${styles.dlCoding}`} id="coding">
-            <div className={`${h.centerHead} ${styles.dlHead}`}>
+            <div className={styles.dlHead}>
               <p className={h.kicker}>Docent · coding agent</p>
-              <h2 className={`${h.h2} ${styles.dlH2}`}>In your terminal.</h2>
+              <h2 className={h.h2}>In your terminal.</h2>
               <p className={h.sub}>
                 Ask for a change and Docent writes it, checks it with your language servers and your build, and fixes what
                 fails. One line installs it on macOS, Linux or Windows; then run <code>docent</code> in your project.
               </p>
             </div>
-            <DocentInstall location="download" variant="hero" />
+            <DocentInstall location="download" variant="prompt" />
             <p className={styles.dlLinks}>
               <Link to="/docent" className={h.textLink}>What Docent does</Link>
               <span aria-hidden="true">·</span>

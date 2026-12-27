@@ -118,31 +118,13 @@
   }
 }
 
-/* Product heroes carry a full sentence, not the home page's three words, so
-   they take a somewhat smaller headline than the home hero's 92px. */
-.modeBody h1 {
-  max-width: 20ch;
-  margin-left: auto;
-  margin-right: auto;
-  font-size: clamp(36px, 5.6vw, 78px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.modeBody h1 + p {
-  max-width: 54ch;
-  font-size: 1.02rem;
-}
-
 /* Capability chips under a product hero's lede. */
 .chips {
   list-style: none;
-  margin: 24px auto 0;
+  margin: 26px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
 }
 
@@ -151,7 +133,7 @@
   align-items: center;
   gap: 7px;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid var(--sl-line);
   background: var(--sl-panel);
   font-family: var(--sl-mono);

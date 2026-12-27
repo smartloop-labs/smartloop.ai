@@ -158,8 +158,7 @@ export default function Home(): ReactNode {
         <main className={styles.page}>
           {/* ── Hero ───────────────────────────────────────── */}
           <section className={`${styles.hero} ${styles.heroHome}`}>
-            <div className={styles.heroGlow} aria-hidden="true" />
-            <HeroDrift compact />
+            <HeroDrift />
             <div className={styles.heroInner}>
               <p className={styles.eyebrow}>smartloop · local-first AI research</p>
               <h1 className={styles.heroTitle}>
@@ -218,7 +217,7 @@ export default function Home(): ReactNode {
           {/* ── What we make ───────────────────────────────── */}
           <section className={styles.shell} id="products">
             <div className={styles.section}>
-              <div className={styles.centerHead}>
+              <div>
                 <p className={styles.kicker}>What we make</p>
                 <h2 className={styles.h2}>Your complete local AI suite.</h2>
                 <p className={styles.sub}>
@@ -236,7 +235,6 @@ export default function Home(): ReactNode {
           {/* ── Closing + partners ─────────────────────────── */}
           <section className={styles.shell}>
             <div className={styles.closing}>
-              <div className={styles.heroGlow} aria-hidden="true" />
               <p className={styles.eyebrow}>free to start</p>
               <h2 className={styles.closingTitle}>Start asking. <span className={styles.accent}>Locally.</span></h2>
               <p className={styles.sub}>Use Docent where you work: in your terminal for coding, or on your desktop with Docent Studio.</p>

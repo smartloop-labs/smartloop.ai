@@ -1,7 +1,6 @@
 /* The Docent install one-liner for the visitor's platform: one command bar
    with an icon-only copy button, so the command is what reads first.
-   Left-aligned by default (it sits in a text column on the homepage);
-   the hero variant centres it. */
+   Left-aligned by default (it sits in a text column). */
 .install {
   display: flex;
   flex-direction: column;
@@ -11,11 +10,6 @@
   max-width: 560px;
   min-width: 0;
   box-sizing: border-box;
-}
-
-.hero {
-  max-width: 600px;
-  align-items: center;
 }
 
 .installRow {
@@ -50,10 +44,6 @@
   color: var(--sl-white);
 }
 
-.hero .installRow code {
-  font-size: 0.92rem;
-}
-
 .installRow code span {
   color: var(--sl-accent-text);
   margin-right: 10px;
@@ -82,8 +72,7 @@
 }
 
 @media (max-width: 640px) {
-  .installRow code,
-  .hero .installRow code {
+  .installRow code {
     font-size: 0.78rem;
   }
 }

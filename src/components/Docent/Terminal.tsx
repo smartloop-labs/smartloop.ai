@@ -290,7 +290,7 @@ export default function DocentTerminal(): ReactNode {
         <div className={t.models}>
           <div className={t.modelsHead}>
             <Label>Open models</Label>
-            <h2 className={t.h2}>Your model.<br />Your machine.</h2>
+            <h2 className={t.h2}>Runs on a local model. Bigger ones when you need them.</h2>
           </div>
           <ul className={t.modelsGrid}>
             <li>
@@ -301,7 +301,7 @@ export default function DocentTerminal(): ReactNode {
             <li>
               <Icon name="globe" />
               <h3>Bigger, when you need it</h3>
-              <p>Sign in to add larger open models such as MiniMax M3, GLM and the bigger Qwen models. Switch any time with <code>/models</code>.</p>
+              <p>Sign in to add larger open models such as Qwen4 Max, MiniMax M3 and GLM. Switch any time with <code>/models</code>.</p>
             </li>
             <li>
               <Icon name="terminal" />

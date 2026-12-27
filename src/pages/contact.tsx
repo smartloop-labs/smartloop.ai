@@ -159,7 +159,6 @@ export default function Contact() {
 				<Header />
 				<main className={styles.page}>
 					<section className={local.wrap}>
-						<div className={styles.heroGlow} aria-hidden="true" />
 						<div className={local.grid}>
 							{/* Pitch */}
 							<div>
