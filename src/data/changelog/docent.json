@@ -1,0 +1,170 @@
+[
+  {
+    "version": "1.0.118",
+    "date": "2026-12-25",
+    "summary": "A clearer first run.",
+    "changes": [
+      {
+        "type": "fixed",
+        "text": "The first run downloads everything it needs up front and shows the progress, instead of downloading part of it later without saying so."
+      }
+    ]
+  },
+  {
+    "version": "1.0.117",
+    "date": "2026-12-21",
+    "summary": "Sign-in stays up to date in every window.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Sign in or out in one window and the others follow within seconds, with a notice."
+      },
+      {
+        "type": "improved",
+        "text": "The models panel is simpler: local models can be downloaded, enabled and disabled."
+      }
+    ]
+  },
+  {
+    "version": "1.0.116",
+    "date": "2026-12-21",
+    "summary": "Large scanned PDFs no longer time out.",
+    "changes": [
+      {
+        "type": "fixed",
+        "text": "Attaching a long scanned PDF no longer fails while its pages are being read."
+      },
+      {
+        "type": "fixed",
+        "text": "Asking for a page a PDF doesn't have now says how many pages it has."
+      },
+      {
+        "type": "improved",
+        "text": "Updated local AI engine."
+      }
+    ]
+  },
+  {
+    "version": "1.0.115",
+    "date": "2026-12-20",
+    "summary": "A maintenance release.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Updated local AI engine."
+      }
+    ]
+  },
+  {
+    "version": "1.0.114",
+    "date": "2026-12-20",
+    "summary": "File changes go through edits you can see.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "When a model tries to change your project's files with a shell command, it is asked to give the change as an edit instead."
+      },
+      {
+        "type": "improved",
+        "text": "Updated local AI engine."
+      }
+    ]
+  },
+  {
+    "version": "1.0.113",
+    "date": "2026-12-17",
+    "summary": "Docent picks a model that suits your machine.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "The model for each turn is chosen from the ones you have enabled, to suit your machine."
+      },
+      {
+        "type": "improved",
+        "text": "Models already in the shared models folder show as downloaded, including ones you put there yourself."
+      },
+      {
+        "type": "fixed",
+        "text": "The agent can now find the skills in your project's .docent folder."
+      }
+    ]
+  },
+  {
+    "version": "1.0.112",
+    "date": "2026-12-15",
+    "summary": "Drop a whole folder on the prompt.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Drop a folder on the prompt to attach up to 20 images and documents from it and the folders inside it."
+      },
+      {
+        "type": "fixed",
+        "text": "Dropping a file whose path has spaces in it now works."
+      }
+    ]
+  },
+  {
+    "version": "1.0.111",
+    "date": "2026-12-15",
+    "summary": "Dropped documents are read reliably.",
+    "changes": [
+      {
+        "type": "fixed",
+        "text": "A document dropped on the prompt is no longer looked for in your project, which could end in \"Couldn't read\"."
+      }
+    ]
+  },
+  {
+    "version": "1.0.110",
+    "date": "2026-12-15",
+    "summary": "Lighter image reading.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Images are made smaller before a model reads them, which uses fewer tokens."
+      }
+    ]
+  },
+  {
+    "version": "1.0.109",
+    "date": "2026-12-15",
+    "summary": "Less repeated reading of your project.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Lines the agent has already read aren't sent to it again."
+      }
+    ]
+  },
+  {
+    "version": "1.0.108",
+    "date": "2026-12-15",
+    "summary": "A fix for repeated reads.",
+    "changes": [
+      {
+        "type": "fixed",
+        "text": "The agent no longer gets stuck reading the same thing over and over."
+      }
+    ]
+  },
+  {
+    "version": "1.0.107",
+    "date": "2026-12-14",
+    "summary": "Docent can work with images and PDFs.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Open images, read PDFs and write new PDFs from a prompt."
+      },
+      {
+        "type": "fixed",
+        "text": "The agent no longer gets stuck in a loop while exploring a project."
+      },
+      {
+        "type": "improved",
+        "text": "Token counts are now exact."
+      }
+    ]
+  }
+]

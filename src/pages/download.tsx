@@ -305,6 +305,9 @@ export default function Download(): ReactNode {
                 <DownloadCard key={card.key} card={card} release={release} />
               ))}
             </div>
+            <p className={styles.dlLinks}>
+              <Link to="/changelog/studio" className={h.textLink}>Studio changelog</Link>
+            </p>
             <p className={styles.dlNote}>
               More memory means more room for the orchestrator to fit the right model for
               the task — larger models stay resident instead of being swapped out.
@@ -328,6 +331,8 @@ export default function Download(): ReactNode {
               <Link to="/docs/coding" className={h.textLink}>Coding guide</Link>
               <span aria-hidden="true">·</span>
               <Link to="/docs/command-line-tool" className={h.textLink}>Command-line reference</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/changelog/docent" className={h.textLink}>Docent changelog</Link>
             </p>
           </section>
 

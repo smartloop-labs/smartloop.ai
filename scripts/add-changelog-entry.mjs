@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Adds a release to src/data/changelog.json, or replaces its entry, newest
-// version first. Run by .github/workflows/changelog.yml with the entry the
-// Docent Studio release sends.
+// Adds a release to its product's file in src/data/changelog/, or replaces its
+// entry, newest version first. Run by .github/workflows/changelog.yml with the
+// entry a release sends.
 //
 // Usage: node scripts/add-changelog-entry.mjs entry.json
 //
@@ -10,7 +10,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const FILE = 'src/data/changelog.json';
+const PRODUCTS = ['docent', 'studio'];
 const TYPES = ['new', 'improved', 'fixed'];
 
 function fail(message) {
@@ -25,6 +25,7 @@ function text(value, what) {
 }
 
 const raw = JSON.parse(readFileSync(process.argv[2], 'utf8')) ?? {};
+if (!PRODUCTS.includes(raw.product)) fail('unknown product');
 if (!/^\d+\.\d+\.\d+$/.test(raw.version ?? '')) fail('bad version');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(raw.date ?? '') || Number.isNaN(Date.parse(raw.date))) fail('bad date');
 if (!Array.isArray(raw.changes) || raw.changes.length < 1 || raw.changes.length > 20) fail('bad changes');
@@ -39,7 +40,8 @@ const entry = {
   }),
 };
 
+const FILE = `src/data/changelog/${raw.product}.json`;
 const byVersion = (a, b) => b.version.localeCompare(a.version, 'en', { numeric: true });
 const entries = JSON.parse(readFileSync(FILE, 'utf8')).filter((e) => e.version !== entry.version);
 writeFileSync(FILE, `${JSON.stringify([...entries, entry].sort(byVersion), null, 2)}\n`);
-console.log(`Changelog has ${entry.version} (${entry.date})`);
+console.log(`The ${raw.product} changelog has ${entry.version} (${entry.date})`);

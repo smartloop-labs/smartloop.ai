@@ -4,6 +4,34 @@
   text-underline-offset: 3px;
 }
 
+/* One changelog for each product */
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product {
+  font-size: 0.86rem;
+  color: var(--sl-dim);
+  text-decoration: none;
+  border: 1px solid var(--sl-line-2);
+  border-radius: 999px;
+  padding: 6px 16px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.product:hover {
+  color: var(--sl-white);
+  text-decoration: none;
+}
+
+.productCurrent,
+.productCurrent:hover {
+  color: var(--sl-accent-text);
+  border-color: currentColor;
+}
+
 /* Version and date in the margin, what changed beside them. */
 .release {
   display: grid;

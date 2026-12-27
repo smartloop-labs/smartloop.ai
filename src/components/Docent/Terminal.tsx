@@ -203,7 +203,7 @@ export default function DocentTerminal(): ReactNode {
       <section className={t.hero}>
         <div className={t.shell}>
           <p className={t.eyebrow}>
-            {docentVersion ? <>docent v{docentVersion} · open source · BSL 1.1</> : <>open source · BSL 1.1</>}
+            {docentVersion ? <>docent <Link to="/changelog/docent">v{docentVersion}</Link> · open source · BSL 1.1</> : <>open source · BSL 1.1</>}
           </p>
           <h1 className={t.title}>
             Your local AI coding agent. <span className={t.fade}>On open models.</span>

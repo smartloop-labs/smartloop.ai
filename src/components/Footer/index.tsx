@@ -8,7 +8,7 @@ export default function Footer() {
             <div className="sl-footer__links">
                 <Link to="/about">About</Link>
                 <Link to="/docs/getting-started">Docs</Link>
-                <Link to="/changelog">Changelog</Link>
+                <Link to="/changelog/studio">Changelog</Link>
                 <Link to="/contact/?for=partner">Partners</Link>
                 <Link to="/terms">Terms</Link>
                 <Link to="/privacy">Privacy</Link>

@@ -206,6 +206,14 @@ export default function Home(): ReactNode {
                     onClick={() => trackCta('all_downloads', 'hero', '/download')}
                   >
                     all downloads
+                  </Link>{' '}
+                  ·{' '}
+                  <Link
+                    to="/changelog/studio"
+                    className={styles.textLink}
+                    onClick={() => trackCta('changelog', 'hero', '/changelog/studio')}
+                  >
+                    changelog
                   </Link>
                 </p>
               </div>
