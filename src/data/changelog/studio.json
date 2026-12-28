@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.0.84",
+    "date": "2026-12-27",
+    "summary": "Make PDFs in chat, and keep asking about files you attached.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Ask for a PDF in chat, such as \"save it to pdf\", and it is saved in your project's folder."
+      },
+      {
+        "type": "new",
+        "text": "Ask about a PDF that is already in the project's folder by naming it."
+      },
+      {
+        "type": "new",
+        "text": "Save any reply as a PDF with the button below it, then open the folder it is in."
+      },
+      {
+        "type": "improved",
+        "text": "PDFs are made on your computer. A project without a folder of its own saves them in Documents, under Docent Projects, and existing files are never replaced."
+      },
+      {
+        "type": "fixed",
+        "text": "Follow-up messages can still use the documents you attached earlier in the conversation."
+      }
+    ]
+  },
+  {
     "version": "1.0.83",
     "date": "2026-12-27",
     "summary": "Dictation writes into the prompt as you speak.",
