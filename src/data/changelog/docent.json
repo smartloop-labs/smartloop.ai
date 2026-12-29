@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.0.119",
+    "date": "2026-12-29",
+    "summary": "Updated local AI engine.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Updated local AI engine."
+      }
+    ]
+  },
+  {
     "version": "1.0.118",
     "date": "2026-12-25",
     "summary": "A clearer first run.",
