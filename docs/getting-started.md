@@ -249,13 +249,13 @@ sudo apt remove smartloop-studio
 On a distribution that isn't Debian-based, or if you'd rather have updates installed for you, install the snap:
 
 ```bash
-sudo snap install smartloop-studio
+sudo snap install docent-studio
 ```
 
-Or install it from the [Snap Store listing](https://snapcraft.io/smartloop-studio). The snap updates itself in the background whenever a new version is published.
+Or install it from the [Snap Store listing](https://snapcraft.io/docent-studio). The snap updates itself in the background whenever a new version is published.
 
 To uninstall:
 
 ```bash
-sudo snap remove smartloop-studio
+sudo snap remove docent-studio
 ```
