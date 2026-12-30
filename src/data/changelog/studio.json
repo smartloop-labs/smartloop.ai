@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.0.86",
+    "date": "2026-12-30",
+    "summary": "Login and account details now live in Settings > Account, and Settings is easier to reach.",
+    "changes": [
+      {
+        "type": "improved",
+        "text": "Log in, your name and email, and Log out are now in Settings > Account, and the sidebar footer is a single Settings row."
+      },
+      {
+        "type": "new",
+        "text": "Open Settings from a gear in the sidebar rail when the sidebar is collapsed."
+      },
+      {
+        "type": "new",
+        "text": "Open Settings from a Settings... item in the macOS app menu."
+      },
+      {
+        "type": "fixed",
+        "text": "A failed logout now says so instead of showing you as logged out."
+      },
+      {
+        "type": "improved",
+        "text": "Project Settings uses a sliders icon so it no longer looks like the Settings gear."
+      },
+      {
+        "type": "improved",
+        "text": "Delete account now uses the same button style as the rest of Settings."
+      }
+    ]
+  },
+  {
     "version": "1.0.85",
     "date": "2026-12-29",
     "summary": "Voice input can now pick a microphone in the snap version of Docent Studio.",
