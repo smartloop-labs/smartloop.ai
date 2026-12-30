@@ -13,7 +13,7 @@ export const MAC_APP_STORE_URL =
 // ms-windows-store: deep link instead, to launch the Store app directly.
 export const MS_STORE_URL = 'https://apps.microsoft.com/store/detail/XPDLN9NR8DDLLK';
 
-export const SNAP_STORE_URL = 'https://snapcraft.io/smartloop-studio';
+export const SNAP_STORE_URL = 'https://snapcraft.io/docent-studio';
 
 // The store listings are the one part of the funnel the site cannot measure on
 // its own: once the visitor leaves for a store, our logs end. Both Apple and
