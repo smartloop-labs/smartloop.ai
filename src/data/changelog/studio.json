@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.0.88",
+    "date": "2026-12-31",
+    "summary": "The sidebar now shows model memory needs and agent health, with recent conversations back in view.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "See how much of this computer's memory the project's models would need, in a line at the foot of the sidebar."
+      },
+      {
+        "type": "new",
+        "text": "See the agent's state in the sidebar, with a Restart button when it is down."
+      },
+      {
+        "type": "improved",
+        "text": "Tell a stopped agent from a starting one, and ignore a single failed health check."
+      },
+      {
+        "type": "improved",
+        "text": "Recent conversations appear in the sidebar in place of the History button."
+      },
+      {
+        "type": "improved",
+        "text": "The start page shows the app's name instead of the lantern."
+      },
+      {
+        "type": "improved",
+        "text": "Settings no longer has a Back button."
+      }
+    ]
+  },
+  {
     "version": "1.0.87",
     "date": "2026-12-30",
     "summary": "Projects are edited from a new title menu, and conversation history is easier to reach and use.",
