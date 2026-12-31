@@ -1,5 +1,44 @@
 [
   {
+    "version": "1.0.87",
+    "date": "2026-12-30",
+    "summary": "Projects are edited from a new title menu, and conversation history is easier to reach and use.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Edit a project from its title: change the name and color, or open its instructions and folder, export it, or delete it."
+      },
+      {
+        "type": "new",
+        "text": "Open a searchable list of every conversation from a History button at the foot of the left sidebar, or with Cmd/Ctrl+Shift+H."
+      },
+      {
+        "type": "improved",
+        "text": "Pick a conversation in the history list with the arrow keys and Enter; the open one is marked."
+      },
+      {
+        "type": "improved",
+        "text": "The collapsed sidebar now shows a tile for each project, plus New project and History."
+      },
+      {
+        "type": "improved",
+        "text": "Settings and project settings are easier to find, with Settings in the right toolbar."
+      },
+      {
+        "type": "improved",
+        "text": "Export a project without needing an account."
+      },
+      {
+        "type": "improved",
+        "text": "The default project is now called General, and it can't be deleted."
+      },
+      {
+        "type": "improved",
+        "text": "Project instructions are now described by what they do."
+      }
+    ]
+  },
+  {
     "version": "1.0.86",
     "date": "2026-12-30",
     "summary": "Login and account details now live in Settings > Account, and Settings is easier to reach.",
