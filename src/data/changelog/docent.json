@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.0.121",
+    "date": "2027-01-01",
+    "summary": "Docent can now search your project's code directly, and keeps secret files out of searches and reads.",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Search your project's code with grep, which runs right away without asking for approval."
+      },
+      {
+        "type": "improved",
+        "text": "Docent now uses grep to find code and explore to read around it, rather than searching through the shell."
+      },
+      {
+        "type": "improved",
+        "text": "Secret files such as keys and env files are kept out of searches and file reads, including ones reached through links."
+      },
+      {
+        "type": "improved",
+        "text": "Searches that are refused now say why, for example that the file is a secret or the path doesn't exist."
+      }
+    ]
+  },
+  {
     "version": "1.0.120",
     "date": "2026-12-29",
     "summary": "Updated Docent's local AI engine.",
