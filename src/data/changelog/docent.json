@@ -2,23 +2,27 @@
   {
     "version": "1.0.121",
     "date": "2027-01-01",
-    "summary": "Docent can now search your project's code directly, and keeps secret files out of searches and reads.",
+    "summary": "Docent can now search your project's code with a built-in grep, and keeps secrets out of searches.",
     "changes": [
       {
         "type": "new",
-        "text": "Search your project's code with grep, which runs right away without asking for approval."
+        "text": "Search your project's code with a built-in grep that runs right away, without asking for approval and without needing ripgrep installed."
       },
       {
         "type": "improved",
-        "text": "Docent now uses grep to find code and explore to read around it, rather than searching through the shell."
+        "text": "Docent now prefers its own search to find code, then reads around the matches."
       },
       {
         "type": "improved",
-        "text": "Secret files such as keys and env files are kept out of searches and file reads, including ones reached through links."
+        "text": "Search results are limited to the project folder, and long results are cut with a note saying how many matches were not shown."
       },
       {
         "type": "improved",
-        "text": "Searches that are refused now say why, for example that the file is a secret or the path doesn't exist."
+        "text": "Files holding secrets, such as keys, environment files and credentials, are now kept out of search and file reading, including when reached through a link."
+      },
+      {
+        "type": "improved",
+        "text": "When a search is turned away, the reply now says why."
       }
     ]
   },
